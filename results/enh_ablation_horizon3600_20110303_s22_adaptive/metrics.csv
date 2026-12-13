@@ -1,0 +1,2 @@
+case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
+enh_ablation_horizon3600_20110303_s22_adaptive,enh_ablation_horizon3600,20110303,22,adaptive,80,120,86400.000,86400.000,94.157166338,91,0.008108984951,0.000294352553,0.000002386900,0.000294352553,0.000224743780,41.298463,1.153575,1800.0,true,120,0

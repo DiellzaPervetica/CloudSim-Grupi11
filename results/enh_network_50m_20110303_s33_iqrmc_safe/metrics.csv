@@ -1,0 +1,2 @@
+case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
+enh_network_50m_20110303_s33_iqrmc_safe,enh_network_50m,20110303,33,iqrmc_safe,80,120,86400.000,86400.000,124.781548220,522,0.493492211484,0.036770219777,0.018145817075,0.036925065738,2.264263148289,54.917728,0.750183,1800.0,true,120,0

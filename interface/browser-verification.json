@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "browser": "Chrome headless, isolated profile",
+  "checks": [
+    "80 host controls and actual metrics render",
+    "timeline replays 12 hours",
+    "policy switch updates data",
+    "play and pause advance simulation replay",
+    "run button executes both Java simulations and loads new results",
+    "host click displays resident VMs",
+    "reserved RAM label matches the enhanced resource model",
+    "desktop and mobile have no horizontal overflow",
+    "no uncaught JavaScript exceptions"
+  ]
+}

@@ -1,0 +1,1313 @@
+{
+  "runs": 72,
+  "calibration": {
+    "training_day": "20110322",
+    "training_seeds": [
+      11,
+      22
+    ],
+    "selected": "enh_train_r0c1800",
+    "cooldown_s": 1800,
+    "risk_weight": 0.0,
+    "score": 1.088439448,
+    "objective": "E/E_baseline + 0.05*M/M_baseline + 100*CPU_deficit",
+    "tie_break": "first in fixed ascending grid order",
+    "test_days": [
+      "20110303",
+      "20110306",
+      "20110309"
+    ]
+  },
+  "groups": {
+    "enh_ablation_cooldown0": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 90.52173588,
+          "sd": 0.5277377277782818
+        },
+        "migrations": {
+          "mean": 188.5,
+          "sd": 30.405591591021544
+        },
+        "overall_sla": {
+          "mean": 0.0007860347475,
+          "sd": 0.00045474954286312745
+        },
+        "slatah": {
+          "mean": 0.027262900413000002,
+          "sd": 0.005303466306329554
+        },
+        "pdm": {
+          "mean": 0.0007462640780000001,
+          "sd": 0.00042577555046890807
+        },
+        "slav": {
+          "mean": 2.1474366499999997e-05,
+          "sd": 1.556566248951905e-05
+        },
+        "esv_kwh": {
+          "mean": 0.0019480042155,
+          "sd": 0.0014203636511796295
+        },
+        "mean_active_hosts": {
+          "mean": 39.641372000000004,
+          "sd": 0.15676981602974796
+        }
+      }
+    },
+    "enh_ablation_horizon3600": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.783740537,
+          "sd": 3.714536854805054
+        },
+        "migrations": {
+          "mean": 75.5,
+          "sd": 21.920310216782973
+        },
+        "overall_sla": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slatah": {
+          "mean": 0.007171312939,
+          "sd": 0.0013260684764280681
+        },
+        "pdm": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slav": {
+          "mean": 1.5195105e-06,
+          "sd": 1.2266739947600176e-06
+        },
+        "esv_kwh": {
+          "mean": 0.000144785664,
+          "sd": 0.00011307785206900117
+        },
+        "mean_active_hosts": {
+          "mean": 42.1543425,
+          "sd": 1.2103963966571039
+        }
+      }
+    },
+    "enh_ablation_horizon900": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.783740537,
+          "sd": 3.714536854805054
+        },
+        "migrations": {
+          "mean": 75.5,
+          "sd": 21.920310216782973
+        },
+        "overall_sla": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slatah": {
+          "mean": 0.007171312939,
+          "sd": 0.0013260684764280681
+        },
+        "pdm": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slav": {
+          "mean": 1.5195105e-06,
+          "sd": 1.2266739947600176e-06
+        },
+        "esv_kwh": {
+          "mean": 0.000144785664,
+          "sd": 0.00011307785206900117
+        },
+        "mean_active_hosts": {
+          "mean": 42.1543425,
+          "sd": 1.2103963966571039
+        }
+      }
+    },
+    "enh_ablation_lowLoad60": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.783740537,
+          "sd": 3.714536854805054
+        },
+        "migrations": {
+          "mean": 75.5,
+          "sd": 21.920310216782973
+        },
+        "overall_sla": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slatah": {
+          "mean": 0.007171312939,
+          "sd": 0.0013260684764280681
+        },
+        "pdm": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slav": {
+          "mean": 1.5195105e-06,
+          "sd": 1.2266739947600176e-06
+        },
+        "esv_kwh": {
+          "mean": 0.000144785664,
+          "sd": 0.00011307785206900117
+        },
+        "mean_active_hosts": {
+          "mean": 42.1543425,
+          "sd": 1.2103963966571039
+        }
+      }
+    },
+    "enh_ablation_noPrediction": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 94.4045342205,
+          "sd": 0.5091436089693251
+        },
+        "migrations": {
+          "mean": 87.5,
+          "sd": 4.949747468305833
+        },
+        "overall_sla": {
+          "mean": 0.000265972049,
+          "sd": 6.160554835424162e-05
+        },
+        "slatah": {
+          "mean": 0.008119556268,
+          "sd": 0.0012270654971573438
+        },
+        "pdm": {
+          "mean": 0.0002386489305,
+          "sd": 2.296482360521439e-05
+        },
+        "slav": {
+          "mean": 1.9518130000000002e-06,
+          "sd": 4.793024321323648e-07
+        },
+        "esv_kwh": {
+          "mean": 0.0001843820225,
+          "sd": 4.624203920818242e-05
+        },
+        "mean_active_hosts": {
+          "mean": 41.215448,
+          "sd": 0.046510655639326076
+        }
+      }
+    },
+    "enh_ablation_risk0": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.783740537,
+          "sd": 3.714536854805054
+        },
+        "migrations": {
+          "mean": 75.5,
+          "sd": 21.920310216782973
+        },
+        "overall_sla": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slatah": {
+          "mean": 0.007171312939,
+          "sd": 0.0013260684764280681
+        },
+        "pdm": {
+          "mean": 0.0001994828615,
+          "sd": 0.00013416600437745154
+        },
+        "slav": {
+          "mean": 1.5195105e-06,
+          "sd": 1.2266739947600176e-06
+        },
+        "esv_kwh": {
+          "mean": 0.000144785664,
+          "sd": 0.00011307785206900117
+        },
+        "mean_active_hosts": {
+          "mean": 42.1543425,
+          "sd": 1.2103963966571039
+        }
+      }
+    },
+    "enh_main": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.3963964838,
+          "sd": 3.87649850165379
+        },
+        "migrations": {
+          "mean": 76.73333333333333,
+          "sd": 14.355022349918745
+        },
+        "overall_sla": {
+          "mean": 0.00040517417153333333,
+          "sd": 0.00034320225852343896
+        },
+        "slatah": {
+          "mean": 0.009395590958733333,
+          "sd": 0.0038700354712328717
+        },
+        "pdm": {
+          "mean": 0.00022365094786666665,
+          "sd": 0.00010478915355093553
+        },
+        "slav": {
+          "mean": 2.3135487333333333e-06,
+          "sd": 1.9948453834894236e-06
+        },
+        "esv_kwh": {
+          "mean": 0.00021897878646666666,
+          "sd": 0.00018071554286249543
+        },
+        "mean_active_hosts": {
+          "mean": 42.0903644,
+          "sd": 1.5188150700942498
+        }
+      },
+      "iqrmc_safe": {
+        "energy_kwh": {
+          "mean": 91.06402553653334,
+          "sd": 1.676807163055508
+        },
+        "migrations": {
+          "mean": 315.73333333333335,
+          "sd": 48.32252752771389
+        },
+        "overall_sla": {
+          "mean": 0.0025924727697333332,
+          "sd": 0.0010910653028289089
+        },
+        "slatah": {
+          "mean": 0.057425921208066666,
+          "sd": 0.012929922756928952
+        },
+        "pdm": {
+          "mean": 0.0020300617751333335,
+          "sd": 0.0005276972902645419
+        },
+        "slav": {
+          "mean": 0.00012075991433333333,
+          "sd": 5.0871025058335745e-05
+        },
+        "esv_kwh": {
+          "mean": 0.010982076879466666,
+          "sd": 0.004620945693271352
+        },
+        "mean_active_hosts": {
+          "mean": 39.805214,
+          "sd": 0.6756095378039849
+        }
+      }
+    },
+    "enh_network_50m": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.4985216306,
+          "sd": 3.5303756602973584
+        },
+        "migrations": {
+          "mean": 69.8,
+          "sd": 20.849460424672866
+        },
+        "overall_sla": {
+          "mean": 0.0001355508674,
+          "sd": 5.29337606541773e-05
+        },
+        "slatah": {
+          "mean": 0.004972454945,
+          "sd": 0.002467335554498624
+        },
+        "pdm": {
+          "mean": 0.000128724055,
+          "sd": 4.3436023437813345e-05
+        },
+        "slav": {
+          "mean": 6.991548000000001e-07,
+          "sd": 5.337110014827313e-07
+        },
+        "esv_kwh": {
+          "mean": 6.64915234e-05,
+          "sd": 4.84206392738725e-05
+        },
+        "mean_active_hosts": {
+          "mean": 41.7058134,
+          "sd": 1.596539097463104
+        }
+      },
+      "iqrmc_safe": {
+        "energy_kwh": {
+          "mean": 128.5432390432,
+          "sd": 5.7690698721547955
+        },
+        "migrations": {
+          "mean": 549.6,
+          "sd": 44.303498733170045
+        },
+        "overall_sla": {
+          "mean": 0.0385256381426,
+          "sd": 0.004843194382629196
+        },
+        "slatah": {
+          "mean": 0.5427941417594,
+          "sd": 0.05341607835648888
+        },
+        "pdm": {
+          "mean": 0.0384351059124,
+          "sd": 0.00483946646224751
+        },
+        "slav": {
+          "mean": 0.021051374762,
+          "sd": 0.00452861061324802
+        },
+        "esv_kwh": {
+          "mean": 2.7265147584022,
+          "sd": 0.6991564343815038
+        },
+        "mean_active_hosts": {
+          "mean": 57.0579744,
+          "sd": 2.6833612363256836
+        }
+      }
+    },
+    "enh_train_base": {
+      "iqrmc_safe": {
+        "energy_kwh": {
+          "mean": 90.685571093,
+          "sd": 1.6084129939915721
+        },
+        "migrations": {
+          "mean": 485.0,
+          "sd": 197.9898987322333
+        },
+        "overall_sla": {
+          "mean": 0.0026954225995000003,
+          "sd": 0.0004865534748834982
+        },
+        "slatah": {
+          "mean": 0.062415624133,
+          "sd": 0.00044897988316172725
+        },
+        "pdm": {
+          "mean": 0.0026816140889999998,
+          "sd": 0.0005060816577087695
+        },
+        "slav": {
+          "mean": 0.0001674882275,
+          "sd": 3.2791393205268724e-05
+        },
+        "esv_kwh": {
+          "mean": 0.015215136597500001,
+          "sd": 0.003243096470736587
+        },
+        "mean_active_hosts": {
+          "mean": 39.543102000000005,
+          "sd": 0.29495828006346736
+        }
+      }
+    },
+    "enh_train_r0c0": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 89.3566970325,
+          "sd": 1.7429069926779082
+        },
+        "migrations": {
+          "mean": 191.5,
+          "sd": 3.5355339059327378
+        },
+        "overall_sla": {
+          "mean": 0.0010229666745,
+          "sd": 0.00017161923167582365
+        },
+        "slatah": {
+          "mean": 0.0311210236025,
+          "sd": 0.0024855256706077743
+        },
+        "pdm": {
+          "mean": 0.0009959930050000001,
+          "sd": 0.00017253262059696532
+        },
+        "slav": {
+          "mean": 3.1210738999999996e-05,
+          "sd": 7.844958000107967e-06
+        },
+        "esv_kwh": {
+          "mean": 0.002782052027,
+          "sd": 0.0006466021146520131
+        },
+        "mean_active_hosts": {
+          "mean": 39.205906999999996,
+          "sd": 0.6912506187252248
+        }
+      }
+    },
+    "enh_train_r0c1800": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 95.8483896185,
+          "sd": 6.484564230604263
+        },
+        "migrations": {
+          "mean": 74.0,
+          "sd": 15.556349186104045
+        },
+        "overall_sla": {
+          "mean": 0.000238796012,
+          "sd": 0.00011417966868387316
+        },
+        "slatah": {
+          "mean": 0.007420504655499999,
+          "sd": 0.0016674138105726181
+        },
+        "pdm": {
+          "mean": 0.000211831849,
+          "sd": 0.00011509729953859526
+        },
+        "slav": {
+          "mean": 1.667857e-06,
+          "sd": 1.2072914907809132e-06
+        },
+        "esv_kwh": {
+          "mean": 0.000155946993,
+          "sd": 0.00010490161312769373
+        },
+        "mean_active_hosts": {
+          "mean": 42.190808000000004,
+          "sd": 2.7123046349261712
+        }
+      }
+    },
+    "enh_train_r0c900": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.944107091,
+          "sd": 4.827603596548477
+        },
+        "migrations": {
+          "mean": 73.5,
+          "sd": 13.435028842544403
+        },
+        "overall_sla": {
+          "mean": 0.00023646105900000002,
+          "sd": 0.00010910334203066712
+        },
+        "slatah": {
+          "mean": 0.007240929443500001,
+          "sd": 0.0012806191251347992
+        },
+        "pdm": {
+          "mean": 0.0002094873515,
+          "sd": 0.00011001949149668265
+        },
+        "slav": {
+          "mean": 1.58733e-06,
+          "sd": 1.0649169546025645e-06
+        },
+        "esv_kwh": {
+          "mean": 0.0001513117585,
+          "sd": 9.557441859996932e-05
+        },
+        "mean_active_hosts": {
+          "mean": 42.560649999999995,
+          "sd": 2.121072856186224
+        }
+      }
+    },
+    "enh_train_r2c0": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 93.3659967605,
+          "sd": 4.1945847719391445
+        },
+        "migrations": {
+          "mean": 175.5,
+          "sd": 37.476659402887016
+        },
+        "overall_sla": {
+          "mean": 0.000793187375,
+          "sd": 0.0002539067970734598
+        },
+        "slatah": {
+          "mean": 0.025780609103,
+          "sd": 0.0069767608164098514
+        },
+        "pdm": {
+          "mean": 0.000779377862,
+          "sd": 0.0002734363976478273
+        },
+        "slav": {
+          "mean": 2.10466865e-05,
+          "sd": 1.2486889865748015e-05
+        },
+        "esv_kwh": {
+          "mean": 0.001938856174,
+          "sd": 0.001077568803287975
+        },
+        "mean_active_hosts": {
+          "mean": 41.111456000000004,
+          "sd": 1.9312896387564413
+        }
+      }
+    },
+    "enh_train_r2c1800": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 99.4363513105,
+          "sd": 4.859012751560028
+        },
+        "migrations": {
+          "mean": 76.0,
+          "sd": 18.384776310850235
+        },
+        "overall_sla": {
+          "mean": 0.000264548254,
+          "sd": 0.0001514181391675175
+        },
+        "slatah": {
+          "mean": 0.007611545692,
+          "sd": 0.0017718450117217397
+        },
+        "pdm": {
+          "mean": 0.00025139033,
+          "sd": 0.00013281002459404308
+        },
+        "slav": {
+          "mean": 2.0311285e-06,
+          "sd": 1.456313993018161e-06
+        },
+        "esv_kwh": {
+          "mean": 0.00019842986950000002,
+          "sd": 0.00013494129887976146
+        },
+        "mean_active_hosts": {
+          "mean": 43.642295,
+          "sd": 1.960081612672799
+        }
+      }
+    },
+    "enh_train_r2c900": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 99.458282733,
+          "sd": 5.012935969942067
+        },
+        "migrations": {
+          "mean": 75.5,
+          "sd": 17.67766952966369
+        },
+        "overall_sla": {
+          "mean": 0.000257580379,
+          "sd": 0.00014149784822047113
+        },
+        "slatah": {
+          "mean": 0.0074003710230000005,
+          "sd": 0.0014888324988673273
+        },
+        "pdm": {
+          "mean": 0.0002444170785,
+          "sd": 0.00012288213012777858
+        },
+        "slav": {
+          "mean": 1.9002525e-06,
+          "sd": 1.2732695032130866e-06
+        },
+        "esv_kwh": {
+          "mean": 0.0001858044435,
+          "sd": 0.000117111348247915
+        },
+        "mean_active_hosts": {
+          "mean": 43.542699999999996,
+          "sd": 2.032345097282939
+        }
+      }
+    },
+    "enh_train_r4c0": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 93.72898578850001,
+          "sd": 1.954970634251784
+        },
+        "migrations": {
+          "mean": 183.5,
+          "sd": 7.7781745930520225
+        },
+        "overall_sla": {
+          "mean": 0.0007759592049999999,
+          "sd": 8.780038694554832e-05
+        },
+        "slatah": {
+          "mean": 0.0260244047555,
+          "sd": 0.0030093273167728514
+        },
+        "pdm": {
+          "mean": 0.0007621491855000001,
+          "sd": 0.00010733070381908521
+        },
+        "slav": {
+          "mean": 1.99959755e-05,
+          "sd": 5.086774155898069e-06
+        },
+        "esv_kwh": {
+          "mean": 0.0018692302565,
+          "sd": 0.00043768662772638683
+        },
+        "mean_active_hosts": {
+          "mean": 41.0828305,
+          "sd": 0.6293950388273692
+        }
+      }
+    },
+    "enh_train_r4c1800": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 99.39367607349999,
+          "sd": 4.920238569430633
+        },
+        "migrations": {
+          "mean": 78.5,
+          "sd": 21.920310216782973
+        },
+        "overall_sla": {
+          "mean": 0.000281489017,
+          "sd": 0.0001753759959590658
+        },
+        "slatah": {
+          "mean": 0.007946361932,
+          "sd": 0.0022453466792325045
+        },
+        "pdm": {
+          "mean": 0.000268330841,
+          "sd": 0.00015676752500377365
+        },
+        "slav": {
+          "mean": 2.308253e-06,
+          "sd": 1.8482272193840239e-06
+        },
+        "esv_kwh": {
+          "mean": 0.0002248788615,
+          "sd": 0.00017234494667906384
+        },
+        "mean_active_hosts": {
+          "mean": 43.617188,
+          "sd": 1.995588272583298
+        }
+      }
+    },
+    "enh_train_r4c900": {
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 99.40149584299999,
+          "sd": 5.094118678872785
+        },
+        "migrations": {
+          "mean": 78.5,
+          "sd": 21.920310216782973
+        },
+        "overall_sla": {
+          "mean": 0.000278597066,
+          "sd": 0.00017121993201202142
+        },
+        "slatah": {
+          "mean": 0.0078280075965,
+          "sd": 0.0020936019408777855
+        },
+        "pdm": {
+          "mean": 0.000265433524,
+          "sd": 0.0001526038723867536
+        },
+        "slav": {
+          "mean": 2.2375615e-06,
+          "sd": 1.750296465723593e-06
+        },
+        "esv_kwh": {
+          "mean": 0.000217958854,
+          "sd": 0.0001625836776831453
+        },
+        "mean_active_hosts": {
+          "mean": 43.5546645,
+          "sd": 2.0154247391159243
+        }
+      }
+    }
+  },
+  "main_reductions": {
+    "energy_kwh": -0.05855628406332003,
+    "migrations": 0.7569679054054055,
+    "overall_sla": 0.8437113105820547,
+    "slatah": 0.836387631907705,
+    "pdm": 0.8898304718574501,
+    "slav": 0.9808417491341767,
+    "esv_kwh": 0.980060348432263,
+    "mean_active_hosts": -0.057408318417783155
+  },
+  "paired_difference_ci95": {
+    "energy_kwh": {
+      "mean_difference": 5.332370947266667,
+      "ci95_low": 3.2415670111038644,
+      "ci95_high": 7.4231748834294695,
+      "df": 14
+    },
+    "migrations": {
+      "mean_difference": -239.0,
+      "ci95_low": -269.5606570508362,
+      "ci95_high": -208.43934294916377,
+      "df": 14
+    },
+    "overall_sla": {
+      "mean_difference": -0.0021872985982,
+      "ci95_low": -0.0028663849151219275,
+      "ci95_high": -0.0015082122812780723,
+      "df": 14
+    },
+    "slatah": {
+      "mean_difference": -0.048030330249333335,
+      "ci95_low": -0.056284358914798056,
+      "ci95_high": -0.03977630158386861,
+      "df": 14
+    },
+    "pdm": {
+      "mean_difference": -0.0018064108272666667,
+      "ci95_low": -0.00211523209601371,
+      "ci95_high": -0.0014975895585196235,
+      "df": 14
+    },
+    "slav": {
+      "mean_difference": -0.0001184463656,
+      "ci95_low": -0.00014705651455028845,
+      "ci95_high": -8.983621664971156e-05,
+      "df": 14
+    },
+    "esv_kwh": {
+      "mean_difference": -0.010763098093,
+      "ci95_low": -0.013361490911938403,
+      "ci95_high": -0.008164705274061598,
+      "df": 14
+    },
+    "mean_active_hosts": {
+      "mean_difference": 2.2851503999999996,
+      "ci95_low": 1.4223197831173204,
+      "ci95_high": 3.147981016882679,
+      "df": 14
+    }
+  },
+  "pairs": [
+    {
+      "day": "20110303",
+      "seed": 11,
+      "base_energy_kwh": 92.805450242,
+      "base_migrations": 384.0,
+      "base_overall_sla": 0.002708828169,
+      "base_slatah": 0.071364940261,
+      "base_pdm": 0.002571874111,
+      "base_slav": 0.000183541642,
+      "base_esv_kwh": 0.017033664753,
+      "base_mean_active_hosts": 40.63423,
+      "adaptive_energy_kwh": 99.410314736,
+      "adaptive_migrations": 60.0,
+      "adaptive_overall_sla": 0.00010461317,
+      "adaptive_slatah": 0.006233640927,
+      "adaptive_pdm": 0.00010461317,
+      "adaptive_slav": 6.52121e-07,
+      "adaptive_esv_kwh": 6.4827548e-05,
+      "adaptive_mean_active_hosts": 43.010222
+    },
+    {
+      "day": "20110303",
+      "seed": 22,
+      "base_energy_kwh": 91.43087901,
+      "base_migrations": 299.0,
+      "base_overall_sla": 0.001982895342,
+      "base_slatah": 0.050815072524,
+      "base_pdm": 0.001915505702,
+      "base_slav": 9.7336561e-05,
+      "base_esv_kwh": 0.008899567347,
+      "base_mean_active_hosts": 40.115012,
+      "adaptive_energy_kwh": 94.157166338,
+      "adaptive_migrations": 91.0,
+      "adaptive_overall_sla": 0.000294352553,
+      "adaptive_slatah": 0.008108984951,
+      "adaptive_pdm": 0.000294352553,
+      "adaptive_slav": 2.3869e-06,
+      "adaptive_esv_kwh": 0.00022474378,
+      "adaptive_mean_active_hosts": 41.298463
+    },
+    {
+      "day": "20110303",
+      "seed": 33,
+      "base_energy_kwh": 90.44289113,
+      "base_migrations": 267.0,
+      "base_overall_sla": 0.001800106975,
+      "base_slatah": 0.04468597461,
+      "base_pdm": 0.001741960391,
+      "base_slav": 7.7841198e-05,
+      "base_esv_kwh": 0.00704018298,
+      "base_mean_active_hosts": 38.914766,
+      "adaptive_energy_kwh": 95.730791713,
+      "adaptive_migrations": 73.0,
+      "adaptive_overall_sla": 0.00053295458,
+      "adaptive_slatah": 0.011045883429,
+      "adaptive_pdm": 0.000180385457,
+      "adaptive_slav": 1.992517e-06,
+      "adaptive_esv_kwh": 0.000190745204,
+      "adaptive_mean_active_hosts": 41.23523
+    },
+    {
+      "day": "20110303",
+      "seed": 44,
+      "base_energy_kwh": 91.044314701,
+      "base_migrations": 265.0,
+      "base_overall_sla": 0.001825378704,
+      "base_slatah": 0.045423153828,
+      "base_pdm": 0.00165767937,
+      "base_slav": 7.5297025e-05,
+      "base_esv_kwh": 0.006855366041,
+      "base_mean_active_hosts": 39.993947,
+      "adaptive_energy_kwh": 103.481653221,
+      "adaptive_migrations": 60.0,
+      "adaptive_overall_sla": 0.000160583657,
+      "adaptive_slatah": 0.005674784514,
+      "adaptive_pdm": 0.000160583657,
+      "adaptive_slav": 9.11278e-07,
+      "adaptive_esv_kwh": 9.4300518e-05,
+      "adaptive_mean_active_hosts": 45.044984
+    },
+    {
+      "day": "20110303",
+      "seed": 55,
+      "base_energy_kwh": 91.00989201,
+      "base_migrations": 336.0,
+      "base_overall_sla": 0.002703223585,
+      "base_slatah": 0.063510454196,
+      "base_pdm": 0.002313625719,
+      "base_slav": 0.00014693942,
+      "base_esv_kwh": 0.013372940769,
+      "base_mean_active_hosts": 39.431151,
+      "adaptive_energy_kwh": 99.102037775,
+      "adaptive_migrations": 75.0,
+      "adaptive_overall_sla": 0.000512650316,
+      "adaptive_slatah": 0.011787191284,
+      "adaptive_pdm": 0.00019788241,
+      "adaptive_slav": 2.332478e-06,
+      "adaptive_esv_kwh": 0.000231153305,
+      "adaptive_mean_active_hosts": 43.19896
+    },
+    {
+      "day": "20110306",
+      "seed": 11,
+      "base_energy_kwh": 94.307979632,
+      "base_migrations": 359.0,
+      "base_overall_sla": 0.005920349753,
+      "base_slatah": 0.077293914923,
+      "base_pdm": 0.001623444156,
+      "base_slav": 0.000125482354,
+      "base_esv_kwh": 0.011833987331,
+      "base_mean_active_hosts": 40.718795,
+      "adaptive_energy_kwh": 104.794852363,
+      "adaptive_migrations": 56.0,
+      "adaptive_overall_sla": 0.00015255088,
+      "adaptive_slatah": 0.005807586824,
+      "adaptive_pdm": 0.000136573053,
+      "adaptive_slav": 7.9316e-07,
+      "adaptive_esv_kwh": 8.3119071e-05,
+      "adaptive_mean_active_hosts": 45.119132
+    },
+    {
+      "day": "20110306",
+      "seed": 22,
+      "base_energy_kwh": 91.380165411,
+      "base_migrations": 391.0,
+      "base_overall_sla": 0.002653324693,
+      "base_slatah": 0.072485540876,
+      "base_pdm": 0.002545866255,
+      "base_slav": 0.000184538492,
+      "base_esv_kwh": 0.016863157968,
+      "base_mean_active_hosts": 39.689673,
+      "adaptive_energy_kwh": 95.815878724,
+      "adaptive_migrations": 73.0,
+      "adaptive_overall_sla": 0.000275868584,
+      "adaptive_slatah": 0.00687449093,
+      "adaptive_pdm": 0.000137738079,
+      "adaptive_slav": 9.46879e-07,
+      "adaptive_esv_kwh": 9.072606e-05,
+      "adaptive_mean_active_hosts": 41.377057
+    },
+    {
+      "day": "20110306",
+      "seed": 33,
+      "base_energy_kwh": 89.792504986,
+      "base_migrations": 316.0,
+      "base_overall_sla": 0.002525324794,
+      "base_slatah": 0.055747199254,
+      "base_pdm": 0.001537388771,
+      "base_slav": 8.5705118e-05,
+      "base_esv_kwh": 0.007695677248,
+      "base_mean_active_hosts": 39.163845,
+      "adaptive_energy_kwh": 92.461210176,
+      "adaptive_migrations": 72.0,
+      "adaptive_overall_sla": 0.00111403439,
+      "adaptive_slatah": 0.017738211068,
+      "adaptive_pdm": 0.000206951577,
+      "adaptive_slav": 3.670951e-06,
+      "adaptive_esv_kwh": 0.00033942055,
+      "adaptive_mean_active_hosts": 40.261427
+    },
+    {
+      "day": "20110306",
+      "seed": 44,
+      "base_energy_kwh": 93.669861402,
+      "base_migrations": 272.0,
+      "base_overall_sla": 0.00114533079,
+      "base_slatah": 0.042836676159,
+      "base_pdm": 0.001120497892,
+      "base_slav": 4.7998405e-05,
+      "base_esv_kwh": 0.004496003977,
+      "base_mean_active_hosts": 40.983953,
+      "adaptive_energy_kwh": 92.335955952,
+      "adaptive_migrations": 87.0,
+      "adaptive_overall_sla": 0.000202000514,
+      "adaptive_slatah": 0.007864467404,
+      "adaptive_pdm": 0.000202000514,
+      "adaptive_slav": 1.588626e-06,
+      "adaptive_esv_kwh": 0.000146687342,
+      "adaptive_mean_active_hosts": 40.288716
+    },
+    {
+      "day": "20110306",
+      "seed": 55,
+      "base_energy_kwh": 90.366208463,
+      "base_migrations": 384.0,
+      "base_overall_sla": 0.002664140702,
+      "base_slatah": 0.077242483639,
+      "base_pdm": 0.002625160579,
+      "base_slav": 0.000202773923,
+      "base_esv_kwh": 0.018323910606,
+      "base_mean_active_hosts": 39.794053,
+      "adaptive_energy_kwh": 96.127351815,
+      "adaptive_migrations": 84.0,
+      "adaptive_overall_sla": 0.00036872027,
+      "adaptive_slatah": 0.009160794214,
+      "adaptive_pdm": 0.000365008689,
+      "adaptive_slav": 3.343769e-06,
+      "adaptive_esv_kwh": 0.000321427706,
+      "adaptive_mean_active_hosts": 42.288253
+    },
+    {
+      "day": "20110309",
+      "seed": 11,
+      "base_energy_kwh": 92.734449671,
+      "base_migrations": 241.0,
+      "base_overall_sla": 0.001745111273,
+      "base_slatah": 0.03709337332,
+      "base_pdm": 0.001340472937,
+      "base_slav": 4.9722663e-05,
+      "base_esv_kwh": 0.004611003796,
+      "base_mean_active_hosts": 40.601133,
+      "adaptive_energy_kwh": 91.054076592,
+      "adaptive_migrations": 102.0,
+      "adaptive_overall_sla": 0.001243828593,
+      "adaptive_slatah": 0.018110251521,
+      "adaptive_pdm": 0.000476728691,
+      "adaptive_slav": 8.633676e-06,
+      "adaptive_esv_kwh": 0.000786131441,
+      "adaptive_mean_active_hosts": 40.357588
+    },
+    {
+      "day": "20110309",
+      "seed": 22,
+      "base_energy_kwh": 88.98225567,
+      "base_migrations": 277.0,
+      "base_overall_sla": 0.00337122064,
+      "base_slatah": 0.052219112717,
+      "base_pdm": 0.002071145693,
+      "base_slav": 0.00010815339,
+      "base_esv_kwh": 0.009623732636,
+      "base_mean_active_hosts": 39.085018,
+      "adaptive_energy_kwh": 94.012988022,
+      "adaptive_migrations": 80.0,
+      "adaptive_overall_sla": 0.000201260122,
+      "adaptive_slatah": 0.008570946097,
+      "adaptive_pdm": 0.000181927568,
+      "adaptive_slav": 1.559291e-06,
+      "adaptive_esv_kwh": 0.000146593642,
+      "adaptive_mean_active_hosts": 41.218968
+    },
+    {
+      "day": "20110309",
+      "seed": 33,
+      "base_energy_kwh": 89.283355648,
+      "base_migrations": 326.0,
+      "base_overall_sla": 0.002595615705,
+      "base_slatah": 0.059617799211,
+      "base_pdm": 0.002583071215,
+      "base_slav": 0.000153997021,
+      "base_esv_kwh": 0.0137493708,
+      "base_mean_active_hosts": 39.524244,
+      "adaptive_energy_kwh": 95.777067457,
+      "adaptive_migrations": 58.0,
+      "adaptive_overall_sla": 0.000110125218,
+      "adaptive_slatah": 0.006866312267,
+      "adaptive_pdm": 0.000110125218,
+      "adaptive_slav": 7.56154e-07,
+      "adaptive_esv_kwh": 7.2422226e-05,
+      "adaptive_mean_active_hosts": 42.149032
+    },
+    {
+      "day": "20110309",
+      "seed": 44,
+      "base_energy_kwh": 89.632757267,
+      "base_migrations": 332.0,
+      "base_overall_sla": 0.003144451067,
+      "base_slatah": 0.061720687119,
+      "base_pdm": 0.002834643662,
+      "base_slav": 0.000174956155,
+      "base_esv_kwh": 0.015681802533,
+      "base_mean_active_hosts": 39.387382,
+      "adaptive_energy_kwh": 95.538836658,
+      "adaptive_migrations": 98.0,
+      "adaptive_overall_sla": 0.000378777874,
+      "adaptive_slatah": 0.008400282697,
+      "adaptive_pdm": 0.000268040431,
+      "adaptive_slav": 2.251615e-06,
+      "adaptive_esv_kwh": 0.000215116715,
+      "adaptive_mean_active_hosts": 42.232247
+    },
+    {
+      "day": "20110309",
+      "seed": 55,
+      "base_energy_kwh": 89.077417805,
+      "base_migrations": 287.0,
+      "base_overall_sla": 0.002101789354,
+      "base_slatah": 0.049332435484,
+      "base_pdm": 0.001968590174,
+      "base_slav": 9.7115348e-05,
+      "base_esv_kwh": 0.008650784407,
+      "base_mean_active_hosts": 39.041008,
+      "adaptive_energy_kwh": 96.145765715,
+      "adaptive_migrations": 82.0,
+      "adaptive_overall_sla": 0.000425291852,
+      "adaptive_slatah": 0.008690036254,
+      "adaptive_pdm": 0.000331853151,
+      "adaptive_slav": 2.883816e-06,
+      "adaptive_esv_kwh": 0.000277266689,
+      "adaptive_mean_active_hosts": 42.275187
+    }
+  ],
+  "days": {
+    "20110303": {
+      "iqrmc_safe": {
+        "energy_kwh": {
+          "mean": 91.3466854186,
+          "sd": 0.8883672295096199
+        },
+        "migrations": {
+          "mean": 310.2,
+          "sd": 50.36566290638891
+        },
+        "overall_sla": {
+          "mean": 0.002204086555,
+          "sd": 0.00046353170382266523
+        },
+        "slatah": {
+          "mean": 0.0551599190838,
+          "sd": 0.011786856558563347
+        },
+        "pdm": {
+          "mean": 0.0020401290586,
+          "sd": 0.0003899540112823173
+        },
+        "slav": {
+          "mean": 0.0001161911692,
+          "sd": 4.738166492671498e-05
+        },
+        "esv_kwh": {
+          "mean": 0.010640344378,
+          "sd": 0.004434499865496732
+        },
+        "mean_active_hosts": {
+          "mean": 39.8178212,
+          "sd": 0.6616057238950558
+        }
+      },
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 98.3763927566,
+          "sd": 3.621474707038919
+        },
+        "migrations": {
+          "mean": 71.8,
+          "sd": 12.833549781724463
+        },
+        "overall_sla": {
+          "mean": 0.0003210308552,
+          "sd": 0.00019680023664633877
+        },
+        "slatah": {
+          "mean": 0.008570097020999999,
+          "sd": 0.0027628653499829257
+        },
+        "pdm": {
+          "mean": 0.0001875634494,
+          "sd": 6.922892318412787e-05
+        },
+        "slav": {
+          "mean": 1.6550587999999999e-06,
+          "sd": 8.166180962375864e-07
+        },
+        "esv_kwh": {
+          "mean": 0.000161154071,
+          "sd": 7.675834740519833e-05
+        },
+        "mean_active_hosts": {
+          "mean": 42.7575718,
+          "sd": 1.5761847358124617
+        }
+      }
+    },
+    "20110306": {
+      "iqrmc_safe": {
+        "energy_kwh": {
+          "mean": 91.9033439788,
+          "sd": 1.9996874188466083
+        },
+        "migrations": {
+          "mean": 344.4,
+          "sd": 50.0029999100054
+        },
+        "overall_sla": {
+          "mean": 0.0029816941464,
+          "sd": 0.0017624462278830525
+        },
+        "slatah": {
+          "mean": 0.0651211629702,
+          "sd": 0.015279119043574556
+        },
+        "pdm": {
+          "mean": 0.0018904715306,
+          "sd": 0.000662974490584233
+        },
+        "slav": {
+          "mean": 0.0001292996584,
+          "sd": 6.514358346372228e-05
+        },
+        "esv_kwh": {
+          "mean": 0.011842547426,
+          "sd": 0.005881813178815658
+        },
+        "mean_active_hosts": {
+          "mean": 40.0700638,
+          "sd": 0.7579837194235767
+        }
+      },
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 96.307049806,
+          "sd": 5.071400238182089
+        },
+        "migrations": {
+          "mean": 74.4,
+          "sd": 12.218837915284743
+        },
+        "overall_sla": {
+          "mean": 0.00042263492760000003,
+          "sd": 0.0003950016784006944
+        },
+        "slatah": {
+          "mean": 0.009489110088,
+          "sd": 0.004774535815835554
+        },
+        "pdm": {
+          "mean": 0.0002096543824,
+          "sd": 9.315804157354553e-05
+        },
+        "slav": {
+          "mean": 2.0686769999999998e-06,
+          "sd": 1.351754869811276e-06
+        },
+        "esv_kwh": {
+          "mean": 0.0001962761458,
+          "sd": 0.00012505761384883996
+        },
+        "mean_active_hosts": {
+          "mean": 41.866917,
+          "sd": 2.0039152793482815
+        }
+      }
+    },
+    "20110309": {
+      "iqrmc_safe": {
+        "energy_kwh": {
+          "mean": 89.9420472122,
+          "sd": 1.5808091405302533
+        },
+        "migrations": {
+          "mean": 292.6,
+          "sd": 37.43394181755376
+        },
+        "overall_sla": {
+          "mean": 0.0025916376078,
+          "sd": 0.0006837262605175005
+        },
+        "slatah": {
+          "mean": 0.0519966815702,
+          "sd": 0.009771054160521582
+        },
+        "pdm": {
+          "mean": 0.0021595847362000003,
+          "sd": 0.0005810098703484811
+        },
+        "slav": {
+          "mean": 0.0001167889154,
+          "sd": 4.931372691548838e-05
+        },
+        "esv_kwh": {
+          "mean": 0.0104633388344,
+          "sd": 0.004366648800135934
+        },
+        "mean_active_hosts": {
+          "mean": 39.527757,
+          "sd": 0.6334027017411588
+        }
+      },
+      "adaptive": {
+        "energy_kwh": {
+          "mean": 94.5057468888,
+          "sd": 2.093444013298773
+        },
+        "migrations": {
+          "mean": 84.0,
+          "sd": 17.435595774162696
+        },
+        "overall_sla": {
+          "mean": 0.0004718567318,
+          "sd": 0.00045023458596492403
+        },
+        "slatah": {
+          "mean": 0.0101275657672,
+          "sd": 0.0045230550776013765
+        },
+        "pdm": {
+          "mean": 0.0002737350118,
+          "sd": 0.00014125628438593405
+        },
+        "slav": {
+          "mean": 3.2169103999999997e-06,
+          "sd": 3.1299808621345113e-06
+        },
+        "esv_kwh": {
+          "mean": 0.0002995061426,
+          "sd": 0.00028256401391901976
+        },
+        "mean_active_hosts": {
+          "mean": 41.6466044,
+          "sd": 0.8418674187889097
+        }
+      }
+    }
+  }
+}

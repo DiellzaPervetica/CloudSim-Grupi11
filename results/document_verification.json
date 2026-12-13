@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "reference_sha256": "69067120a031c2b9bacb2bc3114386c77fc80fdeeff4f799beccd2f99153218b",
+  "preserved_parts": 31,
+  "sections": 2,
+  "references": 12,
+  "template": "user supplied reference.docx",
+  "toc_cache": {
+    "I. Përshkrimi i problemit": 4,
+    "II. Teknologjitë e përdorura": 5,
+    "III. Implementimi dhe zhvillimi": 8,
+    "IV. Përfundime": 22,
+    "V. Referencat": 23
+  },
+  "report_pages": 23,
+  "slides": 16,
+  "speaker_notes": 16,
+  "all_pages_visually_reviewed": true,
+  "checks": [
+    "reference format and preserved package parts",
+    "native Word sections and tables",
+    "12 references with in-text citations",
+    "correct cached contents page numbers",
+    "percent units agree with measured CSV",
+    "graphs and tables agree with Java exports",
+    "all report pages and slides rendered and visually checked"
+  ]
+}

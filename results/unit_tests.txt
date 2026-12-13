@@ -1,0 +1,21 @@
+﻿PASS: 9 numerical checks (forecast, metrics, endpoint, migration units)
+Initialising...
+PASS: fixture RAM allocation
+PASS: destination rejected when reserved RAM is insufficient
+PASS: failed lookup leaves target RAM unchanged
+PASS: full RAM and BW remain requested after instantiation
+PASS: destination rejected when projected CPU exceeds threshold
+PASS: cooldown blocks a nonemergency selection
+PASS: CPU emergency above 100 percent overrides cooldown
+PASS: partial consolidation is cancelled when the second VM cannot fit
+PASS: partial consolidation rollback restores target reservations
+PASS: zero payback horizon rejects an otherwise feasible consolidation
+PASS: payback rejection releases target RAM
+PASS: first low-load observation does not consolidate
+PASS: second low-load observation allows consolidation
+PASS: planner restores source allocation after proposing a migration
+PASS: shared migration links serialize transfers
+PASS: cross-rack bandwidth caps transfer duration
+PASS: empty powered-off host consumes zero energy
+PASS: host retaining an idle VM consumes idle power
+PASS: 18 decision/resource/network checks

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "runs_checked": 72,
+  "resource_samples_checked": 3710880,
+  "network_reservations_checked": 13123,
+  "pending_at_24h": 0,
+  "max_ram_fraction": 0.999267578125,
+  "max_bw_fraction": 0.6,
+  "checks": [
+    "independent time-weighted SLA integration",
+    "24-hour endpoint and every VM created",
+    "same traces and initial placement in paired comparisons",
+    "RAM and BW provisioner capacity in all recorded states",
+    "link reservations never overlap",
+    "RAM/bandwidth transfer units",
+    "completed plus pending equals requested migrations",
+    "training day disjoint from all three test days"
+  ],
+  "unit_checks": 27
+}

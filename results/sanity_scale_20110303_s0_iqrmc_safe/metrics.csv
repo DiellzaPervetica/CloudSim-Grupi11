@@ -1,0 +1,2 @@
+case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
+sanity_scale_20110303_s0_iqrmc_safe,sanity_scale,20110303,0,iqrmc_safe,800,1052,86400.000,86400.000,187.884955974,22159,0.061323000886,0.001134056466,0.000069543746,0.001275658537,0.013066223591,70.128907,37.033964,900.0,true,1052,0

@@ -1,0 +1,1 @@
+{"training_day":"20110322","training_seeds":[11,22],"selected":"enh_train_r0c1800","cooldown_s":1800,"risk_weight":0.00,"score":1.088439448,"objective":"E/E_baseline + 0.05*M/M_baseline + 100*CPU_deficit","tie_break":"first in fixed ascending grid order","test_days":["20110303","20110306","20110309"]}

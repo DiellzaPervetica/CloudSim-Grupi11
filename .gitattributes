@@ -1,0 +1,17 @@
+# Preserve original bytes so SHA256SUMS.txt remains valid after cloning.
+* -text
+
+*.jar binary
+*.class binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.png binary
+
+# Keep code review and language statistics focused on the implementation.
+results/** linguist-generated=true
+dokumente/figura/** linguist-generated=true
+dokumente/*.fodp linguist-generated=true
+workload/** linguist-vendored=true
+vendor/** linguist-vendored=true
+lib/** linguist-vendored=true

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "runs_checked": 63,
+  "paired_main_cases": 15,
+  "checks": [
+    "same workloads and initial placements",
+    "all VMs created",
+    "24 h endpoints",
+    "SLA metrics independently integrated from state histories",
+    "monotonic energy and matching final total",
+    "migration completions and adaptive uniqueness",
+    "same workloads and initial placements in full-scale pair",
+    "control IQR-MC has no duplicate VM-time completions and preserves initial inputs"
+  ],
+  "reference_behavior": "Original iqrmc contains repeated VM-time completion records; see migration_diagnostics.csv. This behavior is preserved and separately controlled."
+}

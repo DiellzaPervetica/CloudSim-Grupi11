@@ -1,0 +1,143 @@
+{
+  "prepared_date": "2026-12-13",
+  "authors": [
+    "Diellza Përvetica",
+    "Fatjeta Gashi"
+  ],
+  "simulator": "CloudSim 3.0.3",
+  "source_release": "https://github.com/Cloudslab/cloudsim/releases/tag/cloudsim-3.0.3",
+  "release_zip_sha256": "966322187fc5eda7088279213bc3b2c3f5edc1adef0734b4457859348689d2fd",
+  "library_sha256": {
+    "cloudsim-3.0.3.jar": "dd3cd9a79bb2c5f9a06ad6dd4a908ed11b9e3e46a1d44bb86e0720ff372a760c",
+    "cloudsim-examples-3.0.3.jar": "5dd578fbfb88738feda3712357b62053211cab167c674c390c4f0def28ef25e6",
+    "commons-math3-3.2.jar": "6268a9a0ea3e769fc493a21446664c0ef668e48c93d126791f6f3f757978fee2"
+  },
+  "java_runtime": "Temurin OpenJDK 8u514-b01",
+  "main": {
+    "hosts": 80,
+    "vms": 120,
+    "duration_s": 86400,
+    "interval_s": 300,
+    "days": [
+      "20110303",
+      "20110306",
+      "20110309"
+    ],
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "paired_cases": 15,
+    "baseline": "IQR-MC with no-duplicate planning guard"
+  },
+  "trace_counts": {
+    "20110303": 1052,
+    "20110306": 898,
+    "20110309": 1061,
+    "20110322": 1516
+  },
+  "measurement": "Trapezoidal SPECpower host energy, occupied idle power included; endpoint exactly 86400 s. SLA independently integrated from state histories. No cooling/network/startup energy.",
+  "reference_caveat": "Original IQR-MC permits duplicate VM-time migration completions. IqrMcNoDuplicatePolicy isolates that behavior in 16 additional controls.",
+  "interface": {
+    "server": "Java DashboardServer",
+    "bind": "127.0.0.1:8765",
+    "entrypoint": "hap_interface.bat",
+    "replay_source": "actual exported CloudSim CSV",
+    "demo_output_prefix": "custom_reserved_20110303_s11_",
+    "included_in_report_runs": false
+  },
+  "legacy": {
+    "runs": {
+      "main": 30,
+      "sensitivity": 15,
+      "full_scale": 2,
+      "reference_control": 16,
+      "total": 63
+    },
+    "adaptive": {
+      "alpha": 0.4,
+      "history_window": 12,
+      "threshold_min": 0.65,
+      "threshold_max": 0.9,
+      "fallback": 0.7,
+      "low_load": 0.4,
+      "persistent_cycles": 2,
+      "cooldown_s": 900,
+      "payback_horizon_s": 1800
+    },
+    "resource_model": "CPU traces from PlanetLab. UtilizationModelNull yields zero dynamic RAM/BW demand after VM instantiation. Nominal RAM is used for migration duration, not a permanent full-RAM reservation.",
+    "scale": {
+      "hosts": 800,
+      "vms": 1052,
+      "day": "20110303"
+    }
+  },
+  "runs": {
+    "calibration": 20,
+    "main": 30,
+    "network": 10,
+    "sensitivity": 12,
+    "enhanced_total": 72,
+    "legacy_total": 63,
+    "report_total": 135,
+    "custom_excluded": true
+  },
+  "adaptive": {
+    "alpha": 0.4,
+    "history_window": 12,
+    "threshold_min": 0.65,
+    "threshold_max": 0.9,
+    "fallback": 0.7,
+    "low_load": 0.4,
+    "persistent_cycles": 2,
+    "cooldown_s": 1800,
+    "risk_weight": 0.0,
+    "duration_weight": 0.05,
+    "payback_horizon_s": 1800
+  },
+  "calibration": {
+    "training_day": "20110322",
+    "training_seeds": [
+      11,
+      22
+    ],
+    "selected": "enh_train_r0c1800",
+    "cooldown_s": 1800,
+    "risk_weight": 0.0,
+    "score": 1.088439448,
+    "objective": "E/E_baseline + 0.05*M/M_baseline + 100*CPU_deficit",
+    "tie_break": "first in fixed ascending grid order",
+    "test_days": [
+      "20110303",
+      "20110306",
+      "20110309"
+    ]
+  },
+  "resource_model": "Full nominal RAM and BW reservation. CPU traces from PlanetLab; RAM/BW are constant synthetic reservations. Zero-CPU VMs survive until cloudlets finish. Occupied idle hosts consume idle power.",
+  "network": {
+    "racks": 2,
+    "host_uplink_kbps": 1000000,
+    "migration_uplink_share": 0.5,
+    "tor_kbps": 10000000,
+    "main_core_kbps": 10000000,
+    "sensitivity_core_kbps": 50000,
+    "path_latency_s": 0.001,
+    "contention": "one migration at a time per link; queue included in inMigration penalty",
+    "scope": "circuit reservation abstraction, no packet or pre-copy simulation"
+  },
+  "documents": {
+    "reference_format": "user supplied Group 11 DOCX format; CloudSim content replaces Iris/Azure content",
+    "references": 12,
+    "chapters": [
+      "I. Problem",
+      "II. Technologies",
+      "III. Implementation",
+      "IV. Conclusions",
+      "V. References"
+    ],
+    "template_fidelity": "preserved original styles, numbering, footer XML, logo and page setup"
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "main": {
+    "iqrmc": {
+      "energy_kwh": {
+        "mean": 19.854570567733333,
+        "sd": 3.015032094985144
+      },
+      "migrations": {
+        "mean": 2796.2,
+        "sd": 392.74404605835304
+      },
+      "overall_sla": {
+        "mean": 0.0012326331882,
+        "sd": 0.00014082094884383445
+      },
+      "slatah": {
+        "mean": 0.056637945712066665,
+        "sd": 0.003948409881854801
+      },
+      "pdm": {
+        "mean": 0.0011142108548666666,
+        "sd": 0.00011436337963806517
+      },
+      "slav": {
+        "mean": 6.3439223e-05,
+        "sd": 1.0197725768365774e-05
+      },
+      "mean_active_hosts": {
+        "mean": 7.3855996,
+        "sd": 1.0544780409394023
+      },
+      "esv_kwh": {
+        "mean": 0.0012526497031333332,
+        "sd": 0.0002418238557730918
+      }
+    },
+    "adaptive": {
+      "energy_kwh": {
+        "mean": 18.121259397,
+        "sd": 2.9799497293076556
+      },
+      "migrations": {
+        "mean": 339.6,
+        "sd": 60.39370828157516
+      },
+      "overall_sla": {
+        "mean": 0.00014172275466666666,
+        "sd": 4.281855754380686e-05
+      },
+      "slatah": {
+        "mean": 0.008537324222466667,
+        "sd": 0.00204738370431727
+      },
+      "pdm": {
+        "mean": 0.0001399982094,
+        "sd": 4.140058281831235e-05
+      },
+      "slav": {
+        "mean": 1.2706771333333334e-06,
+        "sd": 6.704066961828753e-07
+      },
+      "mean_active_hosts": {
+        "mean": 6.607913333333333,
+        "sd": 1.0286722618519792
+      },
+      "esv_kwh": {
+        "mean": 2.1544545266666666e-05,
+        "sd": 8.78110592533197e-06
+      }
+    }
+  },
+  "days": {
+    "20110303": {
+      "iqrmc": {
+        "energy_kwh": 21.7075360452,
+        "migrations": 2988.2,
+        "overall_sla": 0.0011912338428,
+        "slatah": 0.0560425705082,
+        "pdm": 0.0010714319718,
+        "slav": 6.02531568e-05,
+        "mean_active_hosts": 8.0365518,
+        "esv_kwh": 0.0013209486797999999
+      },
+      "adaptive": {
+        "energy_kwh": 19.9230649188,
+        "migrations": 320.8,
+        "overall_sla": 0.00011362886639999999,
+        "slatah": 0.0073441504501999995,
+        "pdm": 0.000113360546,
+        "slav": 8.558592e-07,
+        "mean_active_hosts": 7.238632,
+        "esv_kwh": 1.6548138e-05
+      }
+    },
+    "20110306": {
+      "iqrmc": {
+        "energy_kwh": 20.5573899616,
+        "migrations": 2694.0,
+        "overall_sla": 0.0011712721566,
+        "slatah": 0.055648781122,
+        "pdm": 0.0010592356316,
+        "slav": 5.9388327e-05,
+        "mean_active_hosts": 7.576304,
+        "esv_kwh": 0.001213775808
+      },
+      "adaptive": {
+        "energy_kwh": 19.002146499000002,
+        "migrations": 301.2,
+        "overall_sla": 0.0001182829504,
+        "slatah": 0.0074427015446,
+        "pdm": 0.0001172856298,
+        "slav": 8.894348e-07,
+        "mean_active_hosts": 6.868315,
+        "esv_kwh": 1.63443192e-05
+      }
+    },
+    "20110309": {
+      "iqrmc": {
+        "energy_kwh": 17.2987856964,
+        "migrations": 2706.4,
+        "overall_sla": 0.0013353935652,
+        "slatah": 0.058222485505999996,
+        "pdm": 0.0012119649612,
+        "slav": 7.06761852e-05,
+        "mean_active_hosts": 6.5439430000000005,
+        "esv_kwh": 0.0012232246216
+      },
+      "adaptive": {
+        "energy_kwh": 15.4385667732,
+        "migrations": 396.8,
+        "overall_sla": 0.0001932564472,
+        "slatah": 0.0108251206726,
+        "pdm": 0.0001893484524,
+        "slav": 2.0667374e-06,
+        "mean_active_hosts": 5.716793,
+        "esv_kwh": 3.17411786e-05
+      }
+    }
+  },
+  "sensitivity": {
+    "main": {
+      "energy_kwh": 19.9230649188,
+      "migrations": 320.8,
+      "overall_sla": 0.00011362886639999999,
+      "slatah": 0.0073441504501999995,
+      "pdm": 0.000113360546,
+      "slav": 8.558592e-07,
+      "mean_active_hosts": 7.238632,
+      "esv_kwh": 1.6548138e-05
+    },
+    "cooldown0": {
+      "energy_kwh": 18.96448498,
+      "migrations": 333.6,
+      "overall_sla": 0.0001146164096,
+      "slatah": 0.007855421501,
+      "pdm": 0.0001142207878,
+      "slav": 9.131772e-07,
+      "mean_active_hosts": 6.7896908,
+      "esv_kwh": 1.74944752e-05
+    },
+    "cooldown1800": {
+      "energy_kwh": 21.1721832426,
+      "migrations": 250.2,
+      "overall_sla": 8.63350014e-05,
+      "slatah": 0.0054156828922,
+      "pdm": 8.63350014e-05,
+      "slav": 4.962344e-07,
+      "mean_active_hosts": 7.7938836,
+      "esv_kwh": 1.02286078e-05
+    },
+    "noPrediction": {
+      "energy_kwh": 18.6364923738,
+      "migrations": 449.0,
+      "overall_sla": 0.0001928585448,
+      "slatah": 0.0109958173312,
+      "pdm": 0.0001781271028,
+      "slav": 2.0418474e-06,
+      "mean_active_hosts": 6.6464392,
+      "esv_kwh": 3.72168346e-05
+    }
+  },
+  "scale": {
+    "adaptive": {
+      "energy_kwh": 177.842783053,
+      "migrations": 1950.0,
+      "overall_sla": 7.9830132e-05,
+      "slatah": 0.004873266902,
+      "pdm": 7.9000959e-05,
+      "slav": 3.84993e-07,
+      "mean_active_hosts": 65.454267,
+      "esv_kwh": 6.8468184e-05
+    },
+    "iqrmc": {
+      "energy_kwh": 179.728493442,
+      "migrations": 23596.0,
+      "overall_sla": 0.001172500909,
+      "slatah": 0.068379674902,
+      "pdm": 0.001028283121,
+      "slav": 7.0313665e-05,
+      "mean_active_hosts": 66.406908,
+      "esv_kwh": 0.012637369167
+    }
+  },
+  "paired": [
+    {
+      "day": "20110303",
+      "seed": 11,
+      "iqr_energy": 21.80361057,
+      "aea_energy": 20.423920322,
+      "iqr_migrations": 2903,
+      "aea_migrations": 278,
+      "iqr_overall_percent": 0.1117100266,
+      "aea_overall_percent": 0.0091868762,
+      "energy_reduction_percent": 6.327806321666474
+    },
+    {
+      "day": "20110303",
+      "seed": 22,
+      "iqr_energy": 18.05261788,
+      "aea_energy": 16.560735378,
+      "iqr_migrations": 2347,
+      "aea_migrations": 310,
+      "iqr_overall_percent": 0.09983999489999999,
+      "aea_overall_percent": 0.0135948385,
+      "energy_reduction_percent": 8.264078439575318
+    },
+    {
+      "day": "20110303",
+      "seed": 33,
+      "iqr_energy": 24.828034716,
+      "aea_energy": 22.207881042,
+      "iqr_migrations": 3658,
+      "aea_migrations": 406,
+      "iqr_overall_percent": 0.12058746679999999,
+      "aea_overall_percent": 0.0120021815,
+      "energy_reduction_percent": 10.55320609935948
+    },
+    {
+      "day": "20110303",
+      "seed": 44,
+      "iqr_energy": 18.977960055,
+      "aea_energy": 17.384478764,
+      "iqr_migrations": 2720,
+      "aea_migrations": 334,
+      "iqr_overall_percent": 0.1300781272,
+      "aea_overall_percent": 0.0133069887,
+      "energy_reduction_percent": 8.396483533435283
+    },
+    {
+      "day": "20110303",
+      "seed": 55,
+      "iqr_energy": 24.875457005,
+      "aea_energy": 23.038309088,
+      "iqr_migrations": 3313,
+      "aea_migrations": 276,
+      "iqr_overall_percent": 0.1334013059,
+      "aea_overall_percent": 0.0087235483,
+      "energy_reduction_percent": 7.385383579609151
+    },
+    {
+      "day": "20110306",
+      "seed": 11,
+      "iqr_energy": 24.50536503,
+      "aea_energy": 22.964189262,
+      "iqr_migrations": 3001,
+      "aea_migrations": 274,
+      "iqr_overall_percent": 0.1117529282,
+      "aea_overall_percent": 0.009757632,
+      "energy_reduction_percent": 6.289136138609885
+    },
+    {
+      "day": "20110306",
+      "seed": 22,
+      "iqr_energy": 20.361547979,
+      "aea_energy": 19.231067666,
+      "iqr_migrations": 2245,
+      "aea_migrations": 311,
+      "iqr_overall_percent": 0.09839103169999999,
+      "aea_overall_percent": 0.0121891354,
+      "energy_reduction_percent": 5.552035209532824
+    },
+    {
+      "day": "20110306",
+      "seed": 33,
+      "iqr_energy": 20.762283505,
+      "aea_energy": 18.898382219,
+      "iqr_migrations": 3080,
+      "aea_migrations": 294,
+      "iqr_overall_percent": 0.1377750891,
+      "aea_overall_percent": 0.0110454816,
+      "energy_reduction_percent": 8.977342427441249
+    },
+    {
+      "day": "20110306",
+      "seed": 44,
+      "iqr_energy": 19.316862202,
+      "aea_energy": 18.312740256,
+      "iqr_migrations": 2362,
+      "aea_migrations": 287,
+      "iqr_overall_percent": 0.1148633776,
+      "aea_overall_percent": 0.012656875100000001,
+      "energy_reduction_percent": 5.198162804598949
+    },
+    {
+      "day": "20110306",
+      "seed": 55,
+      "iqr_energy": 17.840891092,
+      "aea_energy": 15.604353092,
+      "iqr_migrations": 2782,
+      "aea_migrations": 340,
+      "iqr_overall_percent": 0.1228536517,
+      "aea_overall_percent": 0.0134923511,
+      "energy_reduction_percent": 12.536021819015986
+    },
+    {
+      "day": "20110309",
+      "seed": 11,
+      "iqr_energy": 17.704298161,
+      "aea_energy": 15.801851588,
+      "iqr_migrations": 2561,
+      "aea_migrations": 373,
+      "iqr_overall_percent": 0.1263026807,
+      "aea_overall_percent": 0.0172742268,
+      "energy_reduction_percent": 10.745676308088925
+    },
+    {
+      "day": "20110309",
+      "seed": 22,
+      "iqr_energy": 15.893512978,
+      "aea_energy": 14.485858336,
+      "iqr_migrations": 2474,
+      "aea_migrations": 471,
+      "iqr_overall_percent": 0.125014514,
+      "aea_overall_percent": 0.0235734481,
+      "energy_reduction_percent": 8.856787319131353
+    },
+    {
+      "day": "20110309",
+      "seed": 33,
+      "iqr_energy": 15.537860426,
+      "aea_energy": 13.788893085,
+      "iqr_migrations": 2540,
+      "aea_migrations": 326,
+      "iqr_overall_percent": 0.14695319080000002,
+      "aea_overall_percent": 0.017433033,
+      "energy_reduction_percent": 11.256165862279188
+    },
+    {
+      "day": "20110309",
+      "seed": 44,
+      "iqr_energy": 18.070392026,
+      "aea_energy": 15.767499405,
+      "iqr_migrations": 2868,
+      "aea_migrations": 419,
+      "iqr_overall_percent": 0.1406128722,
+      "aea_overall_percent": 0.020101634,
+      "energy_reduction_percent": 12.744010299757512
+    },
+    {
+      "day": "20110309",
+      "seed": 55,
+      "iqr_energy": 19.287864891,
+      "aea_energy": 17.348731452,
+      "iqr_migrations": 3089,
+      "aea_migrations": 395,
+      "iqr_overall_percent": 0.1288135249,
+      "aea_overall_percent": 0.0182458817,
+      "energy_reduction_percent": 10.053644869240197
+    }
+  ],
+  "reduction_ratio_of_means": {
+    "energy_kwh": 0.08730036063082747,
+    "migrations": 0.8785494599814033,
+    "overall_sla": 0.8850243884203517,
+    "slatah": 0.8492649386355162,
+    "pdm": 0.8743521400922332,
+    "slav": 0.9799701655656575,
+    "mean_active_hosts": 0.10529764796167218,
+    "esv_kwh": 0.9828008219594225
+  },
+  "sanity": {
+    "energy_kwh": 20.19890493453333,
+    "migrations": 2923.133333333333,
+    "overall_sla": 0.0013626808801333334,
+    "slatah": 0.05584561800573333,
+    "pdm": 0.0012481008951333334,
+    "slav": 6.989995293333333e-05,
+    "mean_active_hosts": 7.543530466666667,
+    "esv_kwh": 0.0014077515810000001
+  },
+  "sanity_reduction": {
+    "energy_kwh": 0.1028593156048404,
+    "migrations": 0.8838232946381737,
+    "overall_sla": 0.8959971063417287,
+    "slatah": 0.8471263363655464,
+    "pdm": 0.8878310159492,
+    "slav": 0.9818214879980645,
+    "mean_active_hosts": 0.12402907862142742,
+    "esv_kwh": 0.9846957761884647
+  },
+  "scale_sanity": {
+    "energy_kwh": 187.884955974,
+    "migrations": 22159.0,
+    "overall_sla": 0.001275658537,
+    "slatah": 0.061323000886,
+    "pdm": 0.001134056466,
+    "slav": 6.9543746e-05,
+    "mean_active_hosts": 70.128907,
+    "esv_kwh": 0.013066223591
+  },
+  "reference_duplicates": {
+    "main": 1668,
+    "original": 2472
+  }
+}

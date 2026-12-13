@@ -1,0 +1,2 @@
+case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
+noPrediction_20110303_s22_adaptive,noPrediction,20110303,22,adaptive,80,120,86400.000,86400.000,16.276836872,410,0.011582804957,0.000185800026,0.000002152085,0.000210447775,0.000035029144,5.831585,0.938859,900.0,false,120,0
