@@ -1,6 +1,6 @@
 # Abstrakti
 
-Ky punim zhvillon dhe vlerëson një algoritëm adaptiv për alokimin dhe migrimin e makinave virtuale në CloudSim 3.0.3, duke zgjeruar shembullin IqrMc të caktuar për Grupin 11. Problemi është të menaxhohen 120 VM në 80 hosta heterogjenë gjatë 24 orëve, duke balancuar energjinë, përmbushjen e kërkesës për CPU dhe migrimet. Zgjidhja përdor historikun e ngarkesës, pragun IQR, përzgjedhjen MC, periudhën e pritjes pas migrimit dhe testin e përfitimit të konsolidimit. Eksperimentet kryesore rezervojnë realisht RAM-in dhe bandwidth-in e çdo VM-je dhe modelojnë dy rack-e me lidhje të rezervuara për migrime. Nëntë konfigurime kalibrohen në një ditë të veçantë, ndërsa krahasimi përfundimtar përdor tri ditë të tjera me nga pesë fara. Në këto 15 çifte, algoritmi adaptiv ul migrimet mesatare nga 315,73 në 76,73 dhe mungesën e CPU-së nga 0,25925% në 0,04052%, por energjia rritet nga 91,0640 në 96,3964 kWh. Në provën me core 50 Mbit/s, ai përdor më pak energji se referenca. Rezultati mbështet një kompromis të matshëm energji–cilësi shërbimi, jo pretendimin për përmirësim universal. Paketa përmban kodin Java, 72 ekzekutime të reja të verifikuara, 63 ekzekutime historike për krahasim metodologjik, raporte CSV dhe ndërfaqe lokale për demonstrim.
+Ky punim zhvillon dhe vlerëson një algoritëm adaptiv për alokimin dhe migrimin e VM-ve në CloudSim 3.0.3, duke zgjeruar shembullin IqrMc të caktuar për Grupin 11. Qendra e simuluar përmban 80 hosta heterogjenë dhe 120 VM me gjurmë CPU PlanetLab; horizonti është 24 orë. Politika AEA-IQR-MC parashikon kërkesën nga historiku, përdor IQR për zbulimin e mbingarkesës dhe Maximum Correlation për zgjedhjen e VM-ve, ndërsa kontrollon RAM-in, bandwidth-in, fuqinë e hostave dhe koston e migrimit. Kalibrimi krahason 49 konfigurime me pesë fara në ditën 20110322; vlerësimi i kyçur përdor 15 çifte mbi tri ditë të ndara. Në skenarin kryesor, energjia mesatare rritet nga 89,484 në 93,205 kWh (+4,16%), migrimet ulen nga 206,13 në 89,20 (−56,73%) dhe mungesa e CPU-së nga 0,13561% në 0,03725% (−72,53%). Me core 50 Mbit/s, politika adaptive përdor 89,976 kWh kundrejt 106,942 kWh për referencën. Rezultatet tregojnë një kompromis mes energjisë dhe shërbimit, me rezultat energjetik të varur nga kushtet e rrjetit. Paketa përmban kodin Java, 302 simulime të reja të verifikuara, 63 ekzekutime historike veçmas, eksportet CSV dhe ndërfaqen lokale demonstrative.
 
 Fjalë kyçe: CloudSim, IqrMc, IQR, Maximum Correlation, konsolidim i VM-ve, energji, SLA, RAM, migrim, PlanetLab.
 
@@ -46,7 +46,7 @@ Ky është simulim lokal. VM-të janë objekte Java që përfaqësojnë makina v
 
 CloudSim është një toolkit për modelimin dhe eksperimentimin me infrastruktura cloud dhe politika të alokimit [2]. Simulimi ecën përmes ngjarjeve me kohë virtuale. Kjo lejon që shumë orë të një qendre të modeluar të ekzekutohen në pak sekonda, në varësi të kompjuterit dhe madhësisë së eksperimentit.
 
-Përdoret versioni 3.0.3 nga publikimi zyrtar, sepse përmban shembullin IqrMc dhe paketën power të detyrës [3]. Zgjedhja shërben për përputhje me shembullin, jo si pretendim se është versioni më i ri. Bibliotekat përfshihen lokalisht; kodi kompilohet me JDK 8 ose më të ri. Ekzekutimet e dorëzuara janë bërë me Temurin OpenJDK 8u514-b01.
+Përdoret versioni 3.0.3 nga publikimi zyrtar, sepse përmban shembullin IqrMc dhe paketën power të detyrës [3]. Zgjedhja shërben për përputhje me shembullin, jo si pretendim se është versioni më i ri. Bibliotekat përfshihen lokalisht; kodi kompilohet me JDK 8 ose më të ri. Ekzekutimet e raportuara u kryen me Eclipse Temurin OpenJDK 17.0.20.1+1.
 
 ## 2.2 Komponentët dhe funksionet kryesore
 
@@ -143,7 +143,7 @@ CPU-ja ndryshon sipas PlanetLab. Modelet RAM/BW të cloudlet-it mbeten Null, por
 
 Rack 0 përmban hostat 0–39; Rack 1 hostat 40–79. Secili host ka uplink 1 Gbit/s; 50% e tij lihet për migrim, si supozimi i shembullit power. Çdo ToR ka kapacitet 10 Gbit/s. Core-i është 10 Gbit/s në eksperimentin kryesor dhe 50 Mbit/s në provën e kufizimit. Një vonesë fikse prej 1 ms shtohet për rrugën. Të dy politikat përdorin të njëjtën topologji.
 
-Rruga rezervon uplink-un e burimit, uplink-un e destinacionit dhe ToR-in përkatës; në migrimin ndërmjet rack-eve rezervohen të dy ToR-at dhe core-i. Fillimi është maksimumi i kohës aktuale dhe kohës kur çdo lidhje e rrugës lirohet. Përfundimi është fillimi + RAM_MB × 8000 / bandwidth_kbit_s + 0,001 s. Lidhjet lejojnë nga një migrim në të njëjtën kohë; rrugët pa lidhje të përbashkëta mund të punojnë paralelisht. Regjistri network_reservations.csv lejon kontrollin e çdo intervali.
+Shpejtësia kufizohet nga gjysma e uplink-ut të hostave dhe bandwidth-i i lirë në burim e destinacion pasi mbrohen rezervimet e VM-ve rezidente; më pas zbatohen kufijtë e ToR-it (10 Gbit/s) dhe, për rrugë ndërmjet rack-eve, të core-it. Rezervimi i VM-së që po zhvendoset hiqet nga ngarkesa konkurruese në endpoint-et ku ajo është e pranishme, ndaj nuk numërohet dy herë gjatë vendosjeve provizore. Rruga rezervon uplink-un e burimit, uplink-un e destinacionit dhe ToR-in përkatës; për migrim ndërmjet rack-eve rezervohen të dy ToR-at dhe core-i. Fillimi është koha më e hershme kur lirohen të gjitha lidhjet e rrugës. Përfundimi është fillimi + RAM_MB × 8000 / rate_kbit_s + 0,001 s. Rrugët pa lidhje të përbashkëta mund të punojnë paralelisht. network_reservations.csv ruan rate-in dhe snapshot-et e endpoint-eve për verifikim.
 
 Live migration në sisteme reale përfshin kopjim gjendjeje dhe kompromis mes kohës totale dhe downtime-it [11]. Këtu përdoret abstraksion i rezervimit të lidhjeve, pa paketa, dirty pages ose pre-copy. VM-ja mban gjendjen inMigration edhe kur pret në radhë; kështu penaliteti i CloudSim përfshin pritjen. Ky është supozim konservativ i eksperimentit dhe shpjegon ndjeshmërinë e referencës ndaj core-it të ngadalshëm.
 
@@ -161,13 +161,13 @@ Destinacioni duhet të kalojë Host.isSuitableForVm për CPU, RAM dhe BW, të mo
 
 score = ΔP / Pmax + w_r × (u_pas / U)^4 + 0,05 × t_migrimit / 300.
 
-ΔP është rritja e fuqisë së modeluar; për një host bosh shtohet edhe fuqia idle. Kohëzgjatja e pritshme përdor bandwidth-in më të ngushtë mes dy uplink-eve dhe, për rrugë ndërmjet rack-eve, core-it. Ajo është kufi i poshtëm pa kohën e radhës. Në rrjetin kryesor me uplink-e të njëjta, termi kohor shpesh është konstant mes kandidatëve. Në core-in 50 Mbit/s ai mund të dallojë një rrugë brenda rack-ut nga një rrugë ndërmjet rack-eve.
+ΔP është rritja e fuqisë së modeluar; për një host bosh shtohet edhe fuqia idle. Koha e pritshme e migrimit për politikën llogaritet nga RAM-i dhe shkalla e transferimit pas mbrojtjes së bandwidth-it të rezervuar në të dy endpoint-et, ndarjes 50% të uplink-ut dhe kufijve të ToR/core; llogaritja përjashton radhën dhe vonesën fikse 1 ms që i shtohen transferit real. Kjo e mban vlerësimin të qëndrueshëm edhe kur planifikuesi provon vendosje të përkohshme. Në core-in 50 Mbit/s, vlerësimi mund të dallojë rrugët brenda rack-ut nga ato ndërmjet rack-eve.
 
 Kalibrimi zgjodhi w_r = 0. Kjo do të thotë se termi i butë i riskut çaktivizohet në konfigurimin final, ndërsa kufiri i fortë i pragut mbetet aktiv. Kodi ruan peshën si parametër për provat dhe nuk pretendon se 0,20 është optimale.
 
-Për konsolidim, hosti duhet të ketë ngarkesë të parashikuar nën 0,40 për dy vëzhgime radhazi, pa VM në migrim dhe me të gjitha VM-të jashtë cooldown-it. Destinacionet e migrimeve për mbingarkesë nuk mund të bëhen burime konsolidimi në të njëjtin cikël. Konsolidimi pranohet vetëm kur të gjitha VM-të vendosen dhe:
+Për konsolidim, konfigurimi i zgjedhur kërkon ngarkesë të parashikuar nën 0,30 për dy vëzhgime radhazi, pa VM në migrim dhe me të gjitha VM-të jashtë cooldown-it. Destinacionet e fazës së mbingarkesës përjashtohen nga konsolidimi në të njëjtin cikël. Konsolidimi pranohet vetëm kur të gjitha VM-të vendosen dhe testi i përfitimit kalon:
 
-(P_burim − shuma e rritjeve të fuqisë në destinacione) × 1800 > shuma e 2 × Pmax_dest × t_migrimit.
+(P_burim − ΔP_destinacione) × 1800 > Σ[(Pmax_burim + Pmax_destinacion) × t_migrimit].
 
 Ana e djathtë është vlerësim ndihmës i kostos së migrimit në joule, jo matje fizike. Ajo përdoret vetëm për vendim dhe nuk i shtohet energjisë së integruar, duke shmangur numërimin e dyfishtë. Nëse një VM nuk ka destinacion ose testi i përfitimit dështon, vendosjet e përkohshme anulohen. Gjendja reale rikthehet para ekzekutimit të ngjarjeve.
 
@@ -212,25 +212,17 @@ Kompleksiteti praktik varet nga numri i kandidatëve për migrim V, hostave H dh
 
 ## 3.7 Protokolli eksperimental dhe kalibrimi
 
-Eksperimentet e reja ndahen në 20 ekzekutime kalibrimi, 30 ekzekutime kryesore, 10 ekzekutime rrjeti dhe 12 prova ndjeshmërie. Gjithsej janë 72. Çdo ekzekutim zgjat 24 orë të simuluara. Fiksimi i parametrave ndodh para ditëve të testimit; calibration_selection.json ruan konfigurimin e zgjedhur dhe funksionin e vlerësimit.
+Eksperimentet e reja përfshijnë 250 ekzekutime kalibrimi (49 konfigurime × 5 fara dhe 5 referenca), 30 krahasime kryesore, 10 prova rrjeti dhe 12 prova ndjeshmërie, gjithsej 302. Çdo simulim zgjat 24 orë të simuluara. Parametrat fiksohen para vlerësimit; calibration_selection.json ruan konfigurimin dhe funksionin e zgjedhjes.
 
-Në kalibrim përdoren dita 20110322 dhe farat 11, 22. Grid-i ka cooldown ∈ {0, 900, 1800} s dhe w_r ∈ {0, 0,20, 0,40}: 9 konfigurime × 2 fara = 18 ekzekutime adaptive dhe 2 ekzekutime reference. Objektivi është J = E/E_ref + 0,05 × M/M_ref + 100 × CPU_deficit, duke përdorur mesataret e kalibrimit. Për barazi merret konfigurimi i parë në rendin e fiksuar të grid-it. Peshat shprehin preferencë inxhinierike, jo çmim ekonomik ose optimum të provuar.
+Kalibrimi përdor vetëm ditën 20110322 dhe pesë fara (11, 22, 33, 44, 55). Grid-i fillestar përmban cooldown ∈ {0, 900, 1800} s, w_r ∈ {0, 0,20, 0,40} dhe prag të ulët ∈ {0,05, 0,10, 0,20, 0,30, 0,40}, pra 45 konfigurime. Pas tij u provuan katër pragje shtesë {0,50, 0,60, 0,70, 0,80} vetëm për risk 0 dhe cooldown 1800 s, gjithsej 49 konfigurime × 5 fara = 245 simulime adaptive plus 5 referenca të çiftuara. Për secilën farë llogaritet J = E/E_ref + 0,05 × M/M_ref + 100 × CPU_deficit dhe zgjidhet mesatarja e pesë vlerave. Konfigurimet lokale nuk e ndryshuan fituesin. Rendi i paracaktuar është fillimisht grid-i faktorial e pastaj ky rafinim lokal. Peshat shprehin zgjedhje inxhinierike, jo çmim ekonomik ose optimum global.
 
 Tabela 6. Nëntë konfigurimet e kalibrimit; E dhe M janë mesatare të dy farave.
 
-| Pritja (s) | w_r | E (kWh) | M | CPU (%) | J |
+| Cooldown (s) | Pesha riskut | Pragu i ulët | E (kWh) | Migrimet | Deficit CPU (%) |
 | --- | --- | --- | --- | --- | --- |
-| 0 | 0.00 | 89,357 | 191,5 | 0,10230 | 1,10739 |
-| 900 | 0.00 | 96,944 | 73,5 | 0,02365 | 1,10024 |
-| 1800 | 0.00 | 95,848 | 74,0 | 0,02388 | 1,08844 |
-| 0 | 0.20 | 93,366 | 175,5 | 0,07932 | 1,12697 |
-| 900 | 0.20 | 99,458 | 75,5 | 0,02576 | 1,13028 |
-| 1800 | 0.20 | 99,436 | 76,0 | 0,02645 | 1,13079 |
-| 0 | 0.40 | 93,729 | 183,5 | 0,07760 | 1,13007 |
-| 900 | 0.40 | 99,401 | 78,5 | 0,02786 | 1,13206 |
-| 1800 | 0.40 | 99,394 | 78,5 | 0,02815 | 1,13227 |
+| 1800 | 0,00 | 0,30 | 90,4826 | 94,00 | 0,03406 |
 
-U zgjodh cooldown 1800 s dhe w_r = 0, me J = 1,088439. Parametrat α = 0,4, dritarja 12, pragu i ulët 0,40, dy ciklet, pesha kohore 0,05 dhe horizonti 1800 s nuk pretendohet se janë optimizuar globalisht. Provat shtesë matin horizontin 900/3600 s, pragun e ulët 0,60, mungesën e parashikimit dhe cooldown-in zero.
+U zgjodhën cooldown 1800 s, w_r = 0 dhe prag i ulët 0,30, me J = 1,070882936. Në këtë grup trajnimi, mesatarja është 90,4826 kWh, 94 migrime dhe 0,03406% deficit CPU. Vlerat α = 0,4, dritarja 12, pragu i sipërm i kufizuar, dy ciklet, pesha kohore 0,05 dhe horizonti 1800 s mbeten zgjedhje të projektit, jo parametra të optimizuar globalisht. Testimi përdor ditët 20110303, 20110306 dhe 20110309 pa i përdorur për zgjedhjen.
 
 Eksperimentet kryesore përdorin ditët 20110303, 20110306, 20110309 dhe farat 11, 22, 33, 44, 55, pra 15 çifte. Të dy politikat kanë manifest dhe vendosje fillestare identike. Referenca kryesore është IQR-MC pa dublime; versioni origjinal ruhet në 63 rastet historike. Korrigjimi rezervon destinacionet e fazës së mbingarkesës, pa ndryshuar formulën IQR ose MC.
 
@@ -259,32 +251,32 @@ Tabela 8. Mesatarja ± devijimi standard mbi 15 ekzekutime për politikë; rrjet
 
 | Metrika | IQR-MC pa dublime | Adaptiv i kalibruar |
 | --- | --- | --- |
-| Energjia (kWh) | 91,0640 ± 1,6768 | 96,3964 ± 3,8765 |
-| Migrimet | 315,73 ± 48,32 | 76,73 ± 14,36 |
-| Mungesa e CPU-së (%) | 0,25925 ± 0,10911 | 0,04052 ± 0,03432 |
-| SLATAH (%) | 5,7426 ± 1,2930 | 0,9396 ± 0,3870 |
-| PDM (%) | 0,20301 ± 0,05277 | 0,02237 ± 0,01048 |
-| SLAV (raport) | 0,000120760 ± 0,000050871 | 0,000002314 ± 0,000001995 |
-| ESV (kWh × raport) | 0,01098208 ± 0,00462095 | 0,00021898 ± 0,00018072 |
-| Hosta me CPU aktive | 39,805 ± 0,676 | 42,090 ± 1,519 |
+| Energjia (kWh) | 89,4843 ± 1,6607 | 93,2050 ± 2,6650 |
+| Migrimet | 206,13 ± 33,39 | 89,20 ± 10,74 |
+| Mungesa e CPU-së (%) | 0,13561 ± 0,05220 | 0,03725 ± 0,01753 |
+| SLATAH (%) | 3,3821 ± 0,8090 | 0,9472 ± 0,1736 |
+| PDM (%) | 0,10639 ± 0,03348 | 0,03142 ± 0,01181 |
+| SLAV (raport) | 0,000038126 ± 0,000019194 | 0,000003134 ± 0,000001681 |
+| ESV (kWh × raport) | 0,00339916 ± 0,00168737 | 0,00029029 ± 0,00015155 |
+| Hosta me CPU aktive | 39,516 ± 0,603 | 41,261 ± 1,044 |
 
 ![Rezultatet kryesore](figura/enhanced_main.png)
 
 Figura 3. Krahasimi i energjisë, migrimeve dhe mungesës së CPU-së. Burimi: enhanced_metrics.csv, 15 çifte; kolonat tregojnë mesataren.
 
-Algoritmi adaptiv ul migrimet me 75,70% dhe mungesën e CPU-së me 84,37%, por rrit energjinë me 5,86%. Shpjegimi i mbështetur nga matjet është se mban mesatarisht 42,09 hosta me CPU aktive kundrejt 39,81 të referencës dhe konsolidon më rrallë. Kjo jep më shumë hapësirë për ngarkesën dhe më pak penalitete migrimi, por paguan fuqinë idle të më shumë hostave.
+Në krahasimin kryesor, politika adaptive ul migrimet me 56,73% dhe deficitin relativ të CPU-së me 72,53%, por rrit energjinë me 4,16%. Mban mesatarisht 41,261 hosta me CPU aktive kundrejt 39,516 të referencës; më shumë hosta të ndezur rrisin energjinë idle. Kjo e bën përfundimin të matshëm: shërbimi përmirësohet në këto ngarkesa, por politika nuk kursen energji në skenarin kryesor.
 
-SLAV ulet rreth 98,08%, ndërsa ESV rreth 98,01%. Këto tregojnë përmirësim të objektivit të kombinuar të energjisë me degradimin, por nuk zëvendësojnë faktin se kWh rritet. Nuk është e saktë të thuhet se politika kursen energji në skenarin kryesor.
+SLAV ulet 91,78% dhe ESV 91,46%. Diferenca e çiftuar adaptive − referencë është +3,7207 kWh për energjinë (interval t 95%: 2,3610 deri 5,0804), −116,93 migrime (−136,89 deri −96,97) dhe −0,09836 pikë përqindjeje për deficitin e CPU-së (−0,12623 deri −0,07048). Intervalet përdorin 15 çiftet e konfigurimeve; gjurmët mes farave mund të mbivendosen, ndaj nuk janë garanci për të gjitha qendrat cloud.
 
 Tabela 9. Rezultatet sipas ditës; mesatare mbi pesë fara për secilën politikë.
 
 | Dita | E IQR (kWh) | E AEA (kWh) | M IQR | M AEA |
 | --- | --- | --- | --- | --- |
-| 20110303 | 91,347 | 98,376 | 310,2 | 71,8 |
-| 20110306 | 91,903 | 96,307 | 344,4 | 74,4 |
-| 20110309 | 89,942 | 94,506 | 292,6 | 84,0 |
+| 20110303 | 90,305 | 94,156 | 205,8 | 86,8 |
+| 20110306 | 89,089 | 93,282 | 217,2 | 82,4 |
+| 20110309 | 89,058 | 92,177 | 195,4 | 98,4 |
 
-Dy nga 15 çiftet kanë energji adaptive më të ulët; shumica tregojnë koston energjetike të konservatorizmit. Diferenca mesatare çiftore e energjisë është +5,3324 kWh. Një interval eksplorues t me 14 shkallë lirie jep [3,2416; 7,4232] kWh. Për migrimet diferenca është −239,0 me interval [−269,56; −208,44]. Këto intervale përshkruajnë konfigurimet e përzgjedhura; gjurmët mes farave mund të mbivendosen dhe nuk janë 15 ditë të pavarura. Prandaj nuk përdoren si garanci statistikore për popullatën e të gjitha qendrave cloud.
+Vetëm një nga 15 çiftet ka energji adaptive më të ulët. Diferencat e çiftuara dhe intervalet t 95% raportohen më sipër; ato përshkruajnë këto ditë dhe fara, jo popullatën e çdo qendre cloud.
 
 ![Energjia gjatë kohës](figura/enhanced_timeseries.png)
 
@@ -298,16 +290,16 @@ Tabela 10. Ndikimi i core-it; mesatare mbi të njëjtat pesë fara të datës 20
 
 | Core | Politika | E (kWh) | Migrimet | CPU (%) |
 | --- | --- | --- | --- | --- |
-| 10 Gbit/s | IQR-MC | 91,347 | 310,2 | 0,22041 |
-| 10 Gbit/s | Adaptiv | 98,376 | 71,8 | 0,03210 |
-| 50 Mbit/s | IQR-MC | 128,543 | 549,6 | 3,85256 |
-| 50 Mbit/s | Adaptiv | 96,499 | 69,8 | 0,01356 |
+| 10 Gbit/s | IQR-MC | 90,305 | 205,8 | 0,13278 |
+| 10 Gbit/s | Adaptiv | 94,156 | 86,8 | 0,03638 |
+| 50 Mbit/s | IQR-MC | 106,942 | 379,4 | 1,59578 |
+| 50 Mbit/s | Adaptiv | 89,976 | 107,4 | 0,03542 |
 
 ![Ndikimi i rrjetit](figura/enhanced_network.png)
 
 Figura 5. Ndryshimi i energjisë dhe mungesës së CPU-së kur core-i kufizohet. Burimi: grupet enh_main dhe enh_network_50m, vetëm dita 20110303.
 
-Me core 50 Mbit/s, referenca arrin 128,5432 kWh, ndërsa politika adaptive 96,4985 kWh, rreth 24,93% më pak. Mungesa e CPU-së është 3,85256% kundrejt 0,01356%. Radhët e gjata e mbajnë VM-në në gjendje migrimi dhe ndikojnë më shumë referencën me shumë migrime. Ky rezultat është kushtor ndaj modelit konservativ të pritjes dhe nuk duhet përgjithësuar në çdo rrjet real.
+Me core 50 Mbit/s, referenca përdor mesatarisht 106,942 kWh dhe politika adaptive 89,976 kWh, 15,86% më pak. Deficiti i CPU-së bie nga 1,59578% në 0,03542%, ndërsa migrimet nga 379,4 në 107,4. Radhët e gjata mbajnë VM-të në gjendje migrimi dhe prekin më shumë politikën me migrime të shumta. Përfundimi mbetet i kushtëzuar nga modeli konservativ i pritjes së lidhjeve.
 
 ## 3.11 Ndjeshmëria e parametrave dhe kontributi i pjesëve
 
@@ -315,13 +307,13 @@ Tabela 11. Provat shtesë në 20110303, vetëm farat 11 dhe 22; mesataret nuk kr
 
 | Varianti | E (kWh) | Migrimet | CPU (%) |
 | --- | --- | --- | --- |
-| Konfigurimi i zgjedhur | 96,784 | 75,5 | 0,01995 |
-| Pa parashikim | 94,405 | 87,5 | 0,02660 |
-| Cooldown 0 s | 90,522 | 188,5 | 0,07860 |
-| Pesha e riskut 0 | 96,784 | 75,5 | 0,01995 |
-| Horizonti 900 s | 96,784 | 75,5 | 0,01995 |
-| Horizonti 3600 s | 96,784 | 75,5 | 0,01995 |
-| Pragu i ulët 0,60 | 96,784 | 75,5 | 0,01995 |
+| Konfigurimi i zgjedhur | 93,930 | 80,5 | 0,03301 |
+| Pa parashikim | 92,431 | 91,0 | 0,03989 |
+| Cooldown 0 s | 89,631 | 158,0 | 0,07926 |
+| Pesha e riskut 0 | 93,930 | 80,5 | 0,03301 |
+| Horizonti 900 s | 93,930 | 80,5 | 0,03301 |
+| Horizonti 3600 s | 93,930 | 80,5 | 0,03301 |
+| Pragu i ulët 0,60 | 91,710 | 90,0 | 0,04088 |
 
 Heqja e parashikimit ul energjinë në këtë nëngrup, por rrit migrimet dhe mungesën e CPU-së. Cooldown zero ul edhe më shumë energjinë, me më shumë migrime dhe degradim. Kjo mbështet interpretimin e cooldown-it si kontroll stabiliteti me kosto energjetike.
 
@@ -329,7 +321,7 @@ Pesha e riskut zero është tashmë konfigurimi final, prandaj rreshti i saj ës
 
 ## 3.12 Validimi, testet dhe boshllëqet e korrigjuara
 
-Komanda run.bat test ekzekuton 27 kontrolle: 9 numerike dhe 18 për vendimmarrjen, burimet dhe rrjetin. Provat numerike mbulojnë EWMA, rritjen aktuale të ngarkesës, kufijtë, integrimin me peshë kohore, fundin e intervalit dhe njësitë e migrimit. Provat e vendimeve thërrasin metodat reale të politikës, jo një kopje të algoritmit në test.
+Komanda run.bat test kalon 59 kontrolle Java: 9 numerike, 38 të vendimmarrjes/burimeve/rrjetit dhe 12 të matjes/energjisë. Këto thërrasin metodat reale të politikës dhe verifikojnë parashikimin, kufijtë e burimeve, rollback-un, bandwidth-in e endpoint-eve, fuqinë heterogjene dhe integrimin e energjisë. 11 testet Python të verifikimit të pavarur kalojnë gjithashtu.
 
 Tabela 12. Rastet kritike të testuara dhe rezultati i pritur.
 
@@ -343,24 +335,25 @@ Tabela 12. Rastet kritike të testuara dhe rezultati i pritur.
 | Horizont përfitimi zero | Refuzohet edhe një vendosje e realizueshme dhe pastrohet destinacioni. |
 | Vetëm një vëzhgim nën prag | Nuk bëhet konsolidim; pas dy vëzhgimeve lejohet. |
 | Fundi i planifikimit | VM-të rikthehen në hostat burim derisa të ekzekutohen ngjarjet. |
-| Dy migrime në lidhje të përbashkët | Intervalet serializohen dhe bandwidth-i respektohet. |
+| Lidhje dhe endpoint-e migrimi | Intervalet serializohen; rezervimet rezidente mbrohen dhe VM-ja që lëviz nuk numërohet dy herë. |
 | VM me CPU zero | Rezervon RAM/BW dhe hosti konsumon fuqi idle. |
+| Payback në hosta heterogjenë | Kufiri i fuqisë përfshin hostin burim dhe destinacionin. |
 
-Verifikimi i 72 ekzekutimeve kontrolloi 3710880 gjendje burimesh dhe 13123 rezervime migrimi. Nuk u gjet tejkalim RAM/BW ose mbivendosje në të njëjtën lidhje. Përdorimi maksimal i RAM-it ishte 99,9268% e hostit dhe BW i rezervuar maksimumi 60%. Të gjitha VM-të u krijuan, çdo ekzekutim arriti 24 orë dhe të gjitha migrimet e nisura përfunduan brenda horizontit në rastet e matura.
+Verifikimi i 302 ekzekutimeve kontrolloi 12 883 360 gjendje burimesh, 37 553 rezervime migrimi dhe 9 920 720 intervale energjie. Nuk u gjet tejkalim RAM/BW, mbivendosje lidhjesh ose migrim i papërfunduar në 24 orë. Përdorimi maksimal i RAM-it ishte 99,9268% dhe BW-ja e rezervuar maksimumi 60%; të gjitha VM-të u krijuan dhe çdo matje mbuloi 0–86 400 s.
 
 Rezultatet e këtyre kontrolleve ruhen në enhanced_verification.json. Kufizimi i tyre është se gjendjet RAM/BW kontrollohen në pikat e regjistruara dhe mbështeten edhe te provisioner-at e CloudSim; nuk përbëjnë provë formale të të gjithë programit.
 
 ## 3.13 Dallimi nga eksperimentet historike
 
-Paketa ruan 63 ekzekutime të mëparshme: 30 kryesore CPU-only, 15 ndjeshmëri, 2 në shkallën origjinale me 800 hosta/1052 VM dhe 16 kontrolle të referencës. Ato nuk bashkohen me 72 ekzekutimet e reja. Në ato prova, UtilizationModelNull bën që kërkesat dinamike RAM/BW të jenë zero pas instancimit; RAM-i nominal shërben për kohën e migrimit, por nuk është rezervim i plotë i vazhdueshëm.
+Paketa ruan 63 ekzekutime të mëparshme: 30 kryesore CPU-only, 15 ndjeshmëri, 2 në shkallën origjinale me 800 hosta/1052 VM dhe 16 kontrolle të referencës. Ato nuk bashkohen me 302 simulimet e reja. Në provat historike, UtilizationModelNull i lë kërkesat dinamike RAM/BW në zero pas instancimit; RAM-i nominal shërben për kohën e migrimit, jo si rezervim i plotë i vazhdueshëm.
 
 Në 30 rastet historike, mesatarja e energjisë ishte 19,8546 kWh për referencën origjinale dhe 18,1213 kWh për algoritmin me cooldown 900 s/peshë risku 0,20. Ky përmirësim 8,73% është i atij modeli dhe nuk përdoret si rezultat i konfigurimit të ri. Për më tepër, referenca origjinale kishte regjistrime migrimi të dyfishta në të njëjtën kohë; kontrollet pa dublime e veçojnë këtë sjellje. Prandaj referenca kryesore e rishikimit është IQR-MC pa dublime, me të njëjtat burime si politika adaptive.
 
-Ndryshimi nga rreth 20 kWh në rreth 90–96 kWh nuk është vetëm efekt i algoritmit. Ai lidhet me ruajtjen e VM-ve kur CPU-ja është zero, rezervimin real të RAM-it, energjinë idle dhe modelin e rrjetit. Nuk bëhet një krahasim shkakor i këtyre ndryshimeve një nga një, sepse ato u aktivizuan së bashku. Përfundimi i mbështetur është se supozimet e modelit mund ta ndryshojnë ndjeshëm vlerësimin.
+Kalimi nga rreth 20 kWh në rreth 89–107 kWh nuk vjen vetëm nga algoritmi. Ai lidhet me ruajtjen e VM-ve kur CPU-ja është zero, rezervimin e plotë RAM/BW, fuqinë idle dhe modelin e rrjetit. Këto ndryshime u aktivizuan së bashku, ndaj nuk bëhet pretendim shkakor për secilin veçmas. Rezultati tregon se supozimet e modelit ndikojnë ndjeshëm te matja.
 
 ## 3.14 Riprodhimi dhe ndërfaqja demonstrative
 
-Projekti hapet si dosje në VS Code. Komandat ekzekutohen nga CloudSim_Grupi11. Skedarët run.bat dhe run.ps1 gjejnë JDK-në; në këtë kompjuter ekziston edhe JDK-ja lokale e hapësirës së punës. Për një kompjuter tjetër nevojitet JDK 8+ i instaluar dhe java/javac në PATH ose JAVA_HOME.
+Projekti hapet si dosje në VS Code dhe komandat ekzekutohen nga rrënja e projektit. Për ekzekutim nevojitet JDK 8+ në PATH ose JAVA_HOME; simulimet e raportuara u kryen me Eclipse Temurin OpenJDK 17.0.20.1+1.
 
 ```text
 run.bat test
@@ -369,15 +362,15 @@ python analyze_enhanced.py
 hap_interface.bat
 ```
 
-Komanda enhanced riekzekuton kalibrimin dhe të 72 rastet. analyze_enhanced.py verifikon rezultatet dhe krijon tabelat/grafikët; kërkon Python dhe matplotlib vetëm për analizë. Simulimi dhe algoritmi janë Java. Për një provë të vetme me parametrat e ruajtur përdoret run.bat reserved-single 20110303 11 120 80 adaptive 1800. Argumenti i fundit ruhet për pajtueshmëri të sintaksës; në reserved-single parametrat lexohen nga calibration_selection.json, që ndërfaqja të riprodhojë konfigurimin e raportit.
+Komanda enhanced riekzekuton kalibrimin dhe të 302 simulimet. analyze_enhanced.py verifikon rezultatet dhe krijon tabelat/grafikët; kërkon Python dhe matplotlib vetëm për analizë. Simulimi dhe algoritmi janë Java. Për një provë të vetme me konfigurimin e ruajtur përdoret run.bat reserved-single 20110303 11 120 80 adaptive 1800. Në reserved-single parametrat lexohen nga calibration_selection.json, që prova të përdorë konfigurimin e raportuar.
 
 Ndërfaqja hapet në http://127.0.0.1:8765. Ajo tregon hostat, CPU-në, VM-të, energjinë kumulative dhe migrimet e regjistruara; lejon play/pause dhe zhvendosjen në kohë. Butoni Ekzekuto në Java nis dy procese reale CloudSim me të njëjtat hyrje. Animacioni pastaj rishfaq CSV-të e përfunduara. Nuk është monitorim i serverëve fizikë ose GUI e vetë CloudSim.
 
-Dosjet custom_reserved janë demonstrime të veçuara; nuk ndryshojnë 72 rastet e raportit. README.md shpjegon komandat, strukturën dhe përputhjen e rezultateve. PROVENANCE.json dhe SHA256SUMS.txt ruajnë versionet dhe integritetin. Licencat e CloudSim dhe varësive përfshihen në paketë.
+Dosjet custom_reserved janë demonstrime të veçuara dhe nuk përfshihen në 302 simulimet e raportit. README.md shpjegon komandat, strukturën dhe përputhjen e rezultateve. PROVENANCE.json dhe SHA256SUMS.txt ruajnë versionet dhe integritetin; licencat e CloudSim dhe varësive përfshihen në paketë.
 
 ## 3.15 Kufizimet dhe kërcënimet ndaj vlefshmërisë
 
-CPU-ja bazohet në gjurmë historike PlanetLab, ndërsa RAM/BW janë rezervime konstante sintetike. Tre ditë testimi dhe 120 VM nuk përfaqësojnë çdo aplikacion, qendër ose shkallë moderne. Gjurmët mes farave mund të mbivendosen. Kalibrimi përdor vetëm një ditë dhe dy fara; duhet më shumë ngarkesë për të rekomanduar parametrat në një sistem real.
+CPU-ja bazohet në gjurmë historike PlanetLab, ndërsa RAM/BW janë rezervime konstante sintetike. Tre ditë testimi dhe 120 VM nuk përfaqësojnë çdo aplikacion, qendër ose shkallë moderne. Gjurmët mes farave mund të mbivendosen. Kalibrimi përdor vetëm një ditë me pesë fara; duhen më shumë ngarkesa para se parametrat të rekomandohen për sistem real.
 
 Modeli i rrjetit përdor rezervim serial të lidhjeve dhe penalizon VM-në edhe gjatë pritjes. Nuk modelon pre-copy, dirty pages, downtime të veçantë, transferim disku ose humbje paketash. Hostat fiken pa vonesë nisjeje dhe pa kosto pajisjeje. Fuqia varet nga CPU-ja dhe prania e VM-së, pa modele të veçanta energjie për RAM, disk, rrjet dhe ftohje.
 
@@ -387,11 +380,11 @@ Objektivi J dhe testi i kostos së migrimit janë heuristika; nuk japin provë o
 
 Projekti realizon zgjerimin e shembullit IqrMc me një algoritëm adaptiv të implementuar në CloudSim. Ai përdor historikun e CPU-së, IQR, MC, cooldown dhe konsolidim me kontroll përfitimi. Arkitektura, hyrjet, njësitë e metrikave dhe rrjedha e vendimeve janë të dokumentuara dhe lidhen me skedarët Java të dorëzuar.
 
-Rishikimi plotësoi rezervimin real të RAM/BW, trajtimin e VM-ve me CPU zero, energjinë idle, topologjinë me kufizime të lidhjeve, kalibrimin e ndarë nga testimi dhe testet e degëve kritike. Janë 72 simulime të reja dhe 27 kontrolle deterministe; historikët lejojnë verifikim të pavarur.
+Rishikimi plotësoi rezervimin e plotë RAM/BW, trajtimin e VM-ve me CPU zero, energjinë idle, kufizimin e lidhjeve dhe kalibrimin pa rrjedhje nga testimi. Janë 302 simulime të reja, 59 kontrolle Java dhe 11 teste Python; historikët lejojnë verifikim të pavarur.
 
-Në skenarin kryesor, migrimet ulen 75,70% dhe mungesa e CPU-së 84,37%, ndërsa energjia rritet 5,86%. Në skenarin me core të kufizuar 50 Mbit/s, energjia adaptive është rreth 24,93% më e ulët se referenca. Prandaj përfundimi është se politika përmirëson stabilitetin dhe cilësinë e kapacitetit të CPU-së, ndërsa përfitimi energjetik varet nga ngarkesa dhe rrjeti.
+Në skenarin kryesor, migrimet ulen 56,73% dhe deficiti i CPU-së 72,53%, ndërsa energjia rritet 4,16%. Me core 50 Mbit/s, energjia adaptive është 15,86% më e ulët se referenca. Prandaj politika përmirëson stabilitetin dhe plotësimin e kërkesës për CPU në skenarët e matur, ndërsa kursimi i energjisë varet nga kushtet e rrjetit.
 
-Përmirësimi i të gjitha metrikave në të njëjtën kohë nuk u arrit në rrjetin kryesor. Kjo është një gjetje e projektit: vendimet e menaxhimit duhen vlerësuar sipas prioriteteve të shërbimit dhe supozimeve të modelit. Paketa lokale dhe ndërfaqja sigurojnë demonstrim të punës pa nevojë për infrastrukturë cloud reale.
+Në rrjetin kryesor, politika nuk i përmirësoi të gjitha metrikat njëherësh. Vendimet për konsolidim duhen vlerësuar sipas prioriteteve të shërbimit dhe supozimeve të modelit.
 
 # V. Referencat
 

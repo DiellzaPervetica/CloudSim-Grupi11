@@ -15,8 +15,6 @@ import org.cloudbus.cloudsim.power.*;
 public class AdaptiveEnergyAwarePolicy
         extends PowerVmAllocationPolicyMigrationInterQuartileRange {
     public static final double ALPHA = 0.4;
-    public static final double LOW_LOAD = 0.40;
-    public static final double HORIZON = 1800.0;
     private final double cooldown;
     private final boolean prediction;
     private final AdaptiveConfig config;
@@ -94,16 +92,30 @@ public class AdaptiveEnergyAwarePolicy
         return vm.getRam() / (target.getBw() / (2.0 * 8000));
     }
     double expectedMigrationSeconds(Vm vm, PowerHost target) {
-        double rate=target.getBw()/2.0;
         Host source=vm.getHost();
         Integer originalSource=sourceIds.get(vm.getId());
         if(originalSource!=null) source=getHostList().get(originalSource);
-        if(source!=null) {
-            rate=Math.min(rate,source.getBw()/2.0);
-            int split=(getHostList().size()+1)/2;
-            if((source.getId()<split)!=(target.getId()<split)) rate=Math.min(rate,config.migrationKbps);
+        double rate;
+        if(source==null) {
+            // An unplaced VM appears only in direct planner probes or initial placement.
+            // Price the known target and cross-rack ceiling without inventing a source load.
+            rate=Math.min(MigrationNetwork.HOST_MIGRATION_SHARE*target.getBw(),
+                    Math.min(target.getBw()-target.getBwProvisioner().getUsedBw(),
+                            Math.min(MigrationNetwork.TOR_KBPS,config.migrationKbps)));
+        } else {
+            rate=MigrationNetwork.rateKbps(vm,(PowerHost)source,target,config.migrationKbps,getHostList().size());
         }
+        if(rate<=0) return Double.POSITIVE_INFINITY;
         return vm.getRam()*8000.0/rate;
+    }
+    /** Conservative transfer-energy allowance for both heterogeneous endpoints. */
+    double estimatedMigrationEnergy(Vm vm,PowerHost target) {
+        Host source=vm.getHost();
+        Integer originalSource=sourceIds.get(vm.getId());
+        if(originalSource!=null) source=getHostList().get(originalSource);
+        if(!(source instanceof PowerHost)) throw new IllegalStateException("Migration VM has no power host");
+        return (((PowerHost)source).getMaxPower()+target.getMaxPower())
+                * expectedMigrationSeconds(vm,target);
     }
     // Package-visible hooks let tests exercise the actual decision code.
     void recordMigration(Vm vm) { lastMigration.put(vm.getId(),CloudSim.clock()); }
@@ -120,8 +132,10 @@ public class AdaptiveEnergyAwarePolicy
             if (excluded.contains(host) || !host.isSuitableForVm(vm)) continue;
             double projected = predictedUtilization(host) + predictedMips(vm) / host.getTotalMips();
             if (projected > threshold(host)) continue;
-            double current = clamp(host.getUtilizationOfCpu(), 0, 1);
-            double after = clamp((getUtilizationOfCpuMips(host) + vm.getCurrentRequestedTotalMips())
+            // Both endpoints include earlier tentative placements from this planning cycle.
+            double allocatedMips = getUtilizationOfCpuMips(host);
+            double current = clamp(allocatedMips / host.getTotalMips(), 0, 1);
+            double after = clamp((allocatedMips + vm.getCurrentRequestedTotalMips())
                     / host.getTotalMips(), 0, 1);
             double deltaPower = host.getPowerModel().getPower(after) - host.getPowerModel().getPower(current);
             // An empty host requires its idle power as well as the incremental CPU power.
@@ -173,6 +187,10 @@ public class AdaptiveEnergyAwarePolicy
         return plan;
     }
 
+    @Override protected List<PowerHost> getSwitchedOffHosts() {
+        return HostPowerState.switchedOff(getHostList());
+    }
+
     /** Only a persistently low host whose VMs have finished cooling can be emptied. */
     @Override protected PowerHost getUnderUtilizedHost(Set<? extends Host> excluded) {
         PowerHost best = null;
@@ -183,7 +201,8 @@ public class AdaptiveEnergyAwarePolicy
             boolean eligible = true;
             for (Vm vm : host.getVmList()) if (vm.isInMigration() || !ready(vm)) eligible = false;
             double u = predictedUtilization(host);
-            if (eligible && u > 0 && u < min) { min = u; best = host; }
+            boolean hasDemand = u > 0 || (u == 0 && host instanceof ReservedPowerHost);
+            if (eligible && hasDemand && u < min) { min = u; best = host; }
         }
         return best;
     }
@@ -203,7 +222,7 @@ public class AdaptiveEnergyAwarePolicy
         for (Map<String, Object> move : plan) {
             PowerHost target = (PowerHost) move.get("host");
             targets.add(target);
-            migrationEnergy += 2 * target.getMaxPower() * expectedMigrationSeconds((Vm) move.get("vm"), target);
+            migrationEnergy += estimatedMigrationEnergy((Vm)move.get("vm"),target);
         }
         double increment = 0;
         for (PowerHost target : targets) increment += modeledPower(target) - beforePower.get(target.getId());

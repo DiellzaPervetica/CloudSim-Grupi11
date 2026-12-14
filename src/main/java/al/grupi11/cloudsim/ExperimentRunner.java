@@ -107,7 +107,7 @@ public final class ExperimentRunner {
             }
             List<Cloudlet> cloudlets = new ArrayList<Cloudlet>();
             List<String> manifest = new ArrayList<String>();
-            manifest.add("vm_id,trace_file,sha256,vm_mips,vm_ram_mb");
+            manifest.add("vm_id,trace_file,sha256,vm_mips,vm_ram_mb,vm_bw_kbps");
             for (int i = 0; i < n; i++) {
                 File file = workload.get(i);
                 validateTrace(file);
@@ -118,7 +118,8 @@ public final class ExperimentRunner {
                 cl.setVmId(i);
                 cloudlets.add(cl);
                 manifest.add(i + "," + file.getName() + "," + sha256(file.toPath()) + ","
-                        + vms.get(i).getMips() + "," + vms.get(i).getRam());
+                        + vms.get(i).getMips() + "," + vms.get(i).getRam() + ","
+                        + vms.get(i).getCurrentRequestedBw());
             }
             Files.write(out.resolve("workload_manifest.csv"), manifest, StandardCharsets.UTF_8);
             PowerVmSelectionPolicy mc = new PowerVmSelectionPolicyMaximumCorrelation(
@@ -132,6 +133,7 @@ public final class ExperimentRunner {
                     "Datacenter", RecordingDatacenter.class, hosts, policy);
             dc.enforceResources=reserved;
             if(networkKbps>0) dc.network=new MigrationNetwork(hostsCount,networkKbps);
+            if(reserved) dc.initializeMeasurements(vms);
             broker.submitVmList(vms);
             broker.submitCloudletList(cloudlets);
             CloudSim.terminateSimulation(LIMIT);
@@ -143,6 +145,7 @@ public final class ExperimentRunner {
             // PowerDatacenter integrates to its last update, just as the reference example does.
             double observed = dc.observationEnd();
             if (observed < LIMIT - 301) throw new IllegalStateException("Premature stop: " + observed);
+            if(reserved) Metrics.requireFullCoverage(vms,hosts,observed);
             Metrics m = Metrics.compute(vms, hosts, observed);
             double energy = dc.getPower() / 3600000.0;
             String header = "case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,"
@@ -158,6 +161,12 @@ public final class ExperimentRunner {
             Files.write(out.resolve("migrations.csv"), dc.migrations, StandardCharsets.UTF_8);
             Files.write(out.resolve("initial_placement.csv"), dc.initialPlacement, StandardCharsets.UTF_8);
             if(reserved) Files.write(out.resolve("resource_state.csv"), dc.resources, StandardCharsets.UTF_8);
+            if(reserved) {
+                List<String> intervals=new ArrayList<String>();
+                intervals.add("host_id,start_s,end_s,from_utilization,to_utilization,from_on,to_on,energy_j,power_model");
+                for(PowerHost host:hosts) intervals.addAll(((ReservedPowerHost)host).energyIntervals());
+                Files.write(out.resolve("energy_intervals.csv"),intervals,StandardCharsets.UTF_8);
+            }
             if(dc.network!=null) Files.write(out.resolve("network_reservations.csv"),dc.network.reservations,StandardCharsets.UTF_8);
             if (policy instanceof AdaptiveEnergyAwarePolicy)
                 Files.write(out.resolve("decision_audit.csv"), ((AdaptiveEnergyAwarePolicy)policy).getAudit(), StandardCharsets.UTF_8);
@@ -169,9 +178,16 @@ public final class ExperimentRunner {
             props.setProperty("seed.purpose", "deterministic trace subset and VM mapping only");
             props.setProperty("cloudsim.end.clock", Double.toString(end));
             props.setProperty("metrics.end", Double.toString(observed));
+            props.setProperty("measurement.schema",reserved ? "2" : "legacy");
+            if(reserved) {
+                props.setProperty("metrics.start","0.0");
+                props.setProperty("energy.integration","sampled CPU trapezoid; instantaneous occupancy transitions at events; no boot energy");
+            }
             props.setProperty("cloudlet.length.mi", Integer.toString(Constants.CLOUDLET_LENGTH));
             props.setProperty("resource.model",reserved ? "full nominal RAM and BW reservation" : "legacy CPU-only dynamic RAM/BW");
             props.setProperty("network.core.kbps",Double.toString(networkKbps));
+            props.setProperty("network.host.migration.share",Double.toString(MigrationNetwork.HOST_MIGRATION_SHARE));
+            props.setProperty("network.tor.kbps",Double.toString(MigrationNetwork.TOR_KBPS));
             props.setProperty("adaptive.cooldown.s",Double.toString(config.cooldown));
             props.setProperty("adaptive.risk.weight",Double.toString(config.riskWeight));
             props.setProperty("adaptive.duration.weight",Double.toString(config.durationWeight));
@@ -237,6 +253,31 @@ public final class ExperimentRunner {
 
     static final class Metrics {
         double slatah, pdm, overall, activeHostSeconds;
+        static void requireFullCoverage(List<Vm> vms,List<PowerHost> hosts,double end) {
+            if(Math.abs(end-LIMIT)>1e-8) throw new IllegalStateException("Incomplete measurement endpoint");
+            for(Vm vm:vms) {
+                List<VmStateHistoryEntry> h=vm.getStateHistory();
+                if(h.isEmpty() || h.get(0).getTime()!=0 || Math.abs(h.get(h.size()-1).getTime()-end)>1e-8)
+                    throw new IllegalStateException("Incomplete VM history: "+vm.getId());
+                double previous=-1;
+                for(VmStateHistoryEntry e:h) {
+                    if(!Double.isFinite(e.getTime()) || e.getTime()<=previous || e.getTime()>end)
+                        throw new IllegalStateException("Invalid VM history time: "+vm.getId());
+                    previous=e.getTime();
+                }
+            }
+            for(PowerHost host:hosts) {
+                List<HostStateHistoryEntry> h=host.getStateHistory();
+                if(h.isEmpty() || h.get(0).getTime()!=0 || Math.abs(h.get(h.size()-1).getTime()-end)>1e-8)
+                    throw new IllegalStateException("Incomplete host history: "+host.getId());
+                double previous=-1;
+                for(HostStateHistoryEntry e:h) {
+                    if(!Double.isFinite(e.getTime()) || e.getTime()<=previous || e.getTime()>end)
+                        throw new IllegalStateException("Invalid host history time: "+host.getId());
+                    previous=e.getTime();
+                }
+            }
+        }
         static Metrics compute(List<Vm> vms, List<PowerHost> hosts, double end) {
             Metrics m = new Metrics();
             double requested = 0, allocated = 0, migrationDeficit = 0, hostDeficitTime = 0;

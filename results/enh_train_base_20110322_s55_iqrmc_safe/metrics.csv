@@ -1,0 +1,2 @@
+case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
+enh_train_base_20110322_s55_iqrmc_safe,enh_train_base,20110322,55,iqrmc_safe,80,120,86400.000,86400.000,89.744918905,166,0.021663165339,0.000723086992,0.000015664353,0.000797912843,0.001405796095,39.607784,2.305865,900.0,true,120,0

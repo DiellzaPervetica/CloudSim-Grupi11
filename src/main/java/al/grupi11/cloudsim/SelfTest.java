@@ -8,9 +8,10 @@ import org.cloudbus.cloudsim.power.PowerHost;
 /** Small numerical tests independent of a full experimental run. */
 public final class SelfTest {
     private static void near(String label,double actual,double expected) {
-        if(Math.abs(actual-expected)>1e-10) throw new AssertionError(label+": "+actual+" != "+expected);
+        if(!Double.isFinite(actual) || !Double.isFinite(expected) || Math.abs(actual-expected)>1e-10)
+            throw new AssertionError(label+": "+actual+" != "+expected);
     }
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         near("forecast constant",AdaptiveEnergyAwarePolicy.forecast(0.3,Arrays.asList(0.3,0.3,0.3)),0.3);
         near("forecast current spike",AdaptiveEnergyAwarePolicy.forecast(0.9,Arrays.asList(0.2,0.2)),0.9);
         near("forecast rising",AdaptiveEnergyAwarePolicy.forecast(0.2,Arrays.asList(0.6,0.2)),0.56);
@@ -32,5 +33,6 @@ public final class SelfTest {
         near("migration bandwidth units",AdaptiveEnergyAwarePolicy.migrationSeconds(vm,host),16);
         System.out.println("PASS: 9 numerical checks (forecast, metrics, endpoint, migration units)");
         DecisionTests.run();
+        MeasurementTests.run();
     }
 }

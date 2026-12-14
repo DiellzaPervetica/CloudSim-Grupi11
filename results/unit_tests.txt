@@ -1,4 +1,4 @@
-﻿PASS: 9 numerical checks (forecast, metrics, endpoint, migration units)
+PASS: 9 numerical checks (forecast, metrics, endpoint, migration units)
 Initialising...
 PASS: fixture RAM allocation
 PASS: destination rejected when reserved RAM is insufficient
@@ -18,4 +18,29 @@ PASS: shared migration links serialize transfers
 PASS: cross-rack bandwidth caps transfer duration
 PASS: empty powered-off host consumes zero energy
 PASS: host retaining an idle VM consumes idle power
-PASS: 18 decision/resource/network checks
+PASS: adaptive keeps occupied zero-CPU host on
+PASS: adaptive classifies empty reserved host off
+PASS: idle consolidation still requires two low-load observations
+PASS: adaptive consolidates zero-CPU source into occupied host
+PASS: adaptive can consolidate into occupied zero-CPU target
+PASS: idle planning restores both source and target allocation
+PASS: baseline keeps occupied idle hosts on and empty hosts off
+PASS: baseline consolidates idle source into idle target
+PASS: baseline never evacuates a reserved host receiving a migration
+PASS: legacy policies retain CPU-zero off semantics
+PASS: placement uses marginal power after earlier tentative allocation
+PASS: placement includes idle activation cost for empty host
+PASS: 30 decision/resource/network checks
+PASS: empty host consumes no energy
+PASS: occupied idle G4 interval equals 86 W times duration
+PASS: SPECpower G4 20-to-80 percent trapezoid is 1023 J
+PASS: zero-duration measurement has no energy or interval row
+PASS: host switched off at event consumes zero next interval
+PASS: VM history starts with actual zero-demand pre-submission state
+PASS: VM demand recorded at actual submission before first periodic tick
+PASS: all VMs survive initialization and reach measurement endpoint
+PASS: active-host integral includes first five minutes
+PASS: constant fully served workload has zero SLA deficit
+PASS: full-run energy includes idle pre-submission and initial CPU interval
+PASS: energy intervals cover zero to endpoint with matching joules
+PASS: 12 measurement/energy checks

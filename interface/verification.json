@@ -8,17 +8,11 @@
   "checks": [
     "actual Java subprocesses completed through run API",
     "concurrent execution rejected",
-    "data equals exported CSV and original deterministic demo",
-    "all frame times, energy and CPU arrays valid",
-    "adaptive migration sources, VM inventory and initial RAM placements valid",
-    "HTML, JavaScript, CSS and report links load"
+    "cross-origin run request rejected",
+    "all nine deterministic CSV exports match the rerun main case",
+    "289 frames, 80 host CPU values and 120 VM entries per policy",
+    "HTML, JavaScript, CSS and PDF links load"
   ],
-  "last_console": [
-    "RUN custom_reserved_20110303_s11_iqrmc_safe (120 VMs, 80 hosts)",
-    "  92.8055 kWh, 384 migrations, overall SLA 0.2709%, SLAV 0.00018354, 1.2s",
-    "Completed. CSV, logs and manifests: C:\\Users\\perve\\Desktop\\projekti\\CloudSim_Grupi11\\results",
-    "RUN custom_reserved_20110303_s11_adaptive (120 VMs, 80 hosts)",
-    "  99.4103 kWh, 60 migrations, overall SLA 0.0105%, SLAV 0.00000065, 1.2s",
-    "Completed. CSV, logs and manifests: C:\\Users\\perve\\Desktop\\projekti\\CloudSim_Grupi11\\results"
-  ]
+  "checked_date": "2026-12-14",
+  "measurement_schema": 2
 }

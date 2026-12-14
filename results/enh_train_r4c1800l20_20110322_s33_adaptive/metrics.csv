@@ -1,0 +1,2 @@
+case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
+enh_train_r4c1800l20_20110322_s33_adaptive,enh_train_r4c1800l20,20110322,33,adaptive,80,120,86400.000,86400.000,90.316773777,100,0.010472711876,0.000378951392,0.000003968649,0.000378951392,0.000358435551,40.513184,3.516072,1800.0,true,120,0

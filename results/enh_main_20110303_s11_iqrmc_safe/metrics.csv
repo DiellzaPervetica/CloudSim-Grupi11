@@ -1,2 +1,2 @@
 case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
-enh_main_20110303_s11_iqrmc_safe,enh_main,20110303,11,iqrmc_safe,80,120,86400.000,86400.000,92.805450242,384,0.071364940261,0.002571874111,0.000183541642,0.002708828169,0.017033664753,40.634230,0.602934,1800.0,true,120,0
+enh_main_20110303_s11_iqrmc_safe,enh_main,20110303,11,iqrmc_safe,80,120,86400.000,86400.000,92.705624344,175,0.025222763374,0.000829778260,0.000020929301,0.000829778260,0.001940263889,40.725682,2.765490,1800.0,true,120,0

@@ -5,9 +5,9 @@ import org.cloudbus.cloudsim.*;
 import org.cloudbus.cloudsim.power.*;
 
 /**
- * Robustness control: unchanged IQR-MC except that an overload destination
- * cannot become an underload source within that same planning cycle.
- * This isolates a duplicate-migration behavior of the reference implementation.
+ * IQR-MC control with a guard against duplicate migrations in one planning cycle.
+ * Reserved hosts use occupancy for power state, matching the adaptive policy.
+ * Legacy hosts retain the original CloudSim off/underload semantics.
  */
 public final class IqrMcNoDuplicatePolicy
         extends PowerVmAllocationPolicyMigrationInterQuartileRange {
@@ -32,6 +32,23 @@ public final class IqrMcNoDuplicatePolicy
     @Override protected PowerHost getUnderUtilizedHost(Set<? extends Host> excluded) {
         Set<Host> safeExcluded=new HashSet<Host>(excluded);
         safeExcluded.addAll(reservedTargets);
-        return super.getUnderUtilizedHost(safeExcluded);
+        // Adapted from CloudSim's selection; occupied reserved hosts may have CPU zero.
+        PowerHost best=null;
+        double min=1;
+        for(PowerHost host:this.<PowerHost>getHostList()) {
+            if(safeExcluded.contains(host)) continue;
+            if(host instanceof ReservedPowerHost && !host.getVmsMigratingIn().isEmpty()) continue;
+            double utilization=host.getUtilizationOfCpu();
+            boolean occupiedIdle=host instanceof ReservedPowerHost
+                    && !host.getVmList().isEmpty() && utilization==0;
+            if((utilization>0 || occupiedIdle) && utilization<min
+                    && !areAllVmsMigratingOutOrAnyVmMigratingIn(host)) {
+                min=utilization; best=host;
+            }
+        }
+        return best;
+    }
+    @Override protected List<PowerHost> getSwitchedOffHosts() {
+        return HostPowerState.switchedOff(getHostList());
     }
 }

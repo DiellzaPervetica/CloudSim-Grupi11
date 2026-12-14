@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "date": "2026-12-14",
+  "base_revision": "2aa8323",
+  "measurement_schema": 2,
+  "java_checks": 59,
+  "python_regression_tests": 11,
+  "fresh_enhanced_runs": 302,
+  "legacy_runs_reverified": 63,
+  "fresh_dashboard_runs": 2,
+  "dashboard_parity": {
+    "iqrmc_safe": {
+      "metrics": {
+        "energy_kwh": 92.705624344,
+        "migrations": 175.0,
+        "overall_sla": 0.00082977826,
+        "slatah": 0.025222763374,
+        "pdm": 0.00082977826,
+        "slav": 2.0929301e-05,
+        "mean_active_hosts": 40.725682
+      },
+      "byte_identical_files": [
+        "workload_manifest.csv",
+        "initial_placement.csv",
+        "vm_state.csv",
+        "host_state.csv",
+        "migrations.csv",
+        "network_reservations.csv",
+        "resource_state.csv",
+        "timeseries.csv",
+        "energy_intervals.csv"
+      ]
+    },
+    "adaptive": {
+      "metrics": {
+        "energy_kwh": 96.467677235,
+        "migrations": 76.0,
+        "overall_sla": 0.00036737178,
+        "slatah": 0.008157047645,
+        "pdm": 0.000312931725,
+        "slav": 2.552599e-06,
+        "mean_active_hosts": 42.512607
+      },
+      "byte_identical_files": [
+        "workload_manifest.csv",
+        "initial_placement.csv",
+        "vm_state.csv",
+        "host_state.csv",
+        "migrations.csv",
+        "network_reservations.csv",
+        "resource_state.csv",
+        "timeseries.csv",
+        "energy_intervals.csv"
+      ]
+    }
+  },
+  "python_version": "3.11.9",
+  "enhanced_verification": {
+    "status": "PASS",
+    "runs_checked": 302,
+    "resource_samples_checked": 12883360,
+    "network_reservations_checked": 37553,
+    "pending_at_24h": 0,
+    "max_ram_fraction": 0.999267578125,
+    "max_bw_fraction": 0.6,
+    "measurement_start_s": 0,
+    "measurement_end_s": 86400,
+    "energy_intervals_checked": 9920720,
+    "checks": [
+      "independent time-weighted SLA integration",
+      "all host and VM histories cover 0 through 86400 s",
+      "independent SPECpower energy integration and cumulative samples",
+      "every VM created",
+      "same traces and initial placement in paired comparisons",
+      "RAM and BW provisioner capacity in all recorded states",
+      "link reservations never overlap",
+      "migration rate bounded by the recorded endpoint BW reservations and link capacities",
+      "RAM/bandwidth transfer units",
+      "completed plus pending equals requested migrations",
+      "training day disjoint from all three test days",
+      "calibration objective and selected configuration recomputed",
+      "locked parameters verified in every test run"
+    ]
+  },
+  "report_refreshed": true,
+  "presentation_refreshed": true,
+  "source_sha256": {
+    "analyze_enhanced.py": "54f52cb850f39640ef878892a48b5de187bb3e7765bd289d6d84992849509564",
+    "src/main/java/al/grupi11/cloudsim/AdaptiveConfig.java": "1ed7d3f6cc8367bd13063e15691c2099c9e671019fc3a40c291caac560268849",
+    "src/main/java/al/grupi11/cloudsim/AdaptiveEnergyAwarePolicy.java": "aca0ccda3a023598a4df9ea71f2d323a0fed83c6db57e2739069b15f51b252ac",
+    "src/main/java/al/grupi11/cloudsim/DashboardServer.java": "9e9ea13bb41df02e3ce026d6086545f810d5e444df0a4276149a00eb6ec669af",
+    "src/main/java/al/grupi11/cloudsim/DecisionTests.java": "230e6f9cacbd91e0635f94abd65944262c3e41ab6812f6323a6a7f8197d66aca",
+    "src/main/java/al/grupi11/cloudsim/EnhancedExperiments.java": "e7bf482c32698ee1d89fd4d8016cf5cf781bdbe3439a3df5684f875440940fc7",
+    "src/main/java/al/grupi11/cloudsim/ExperimentRunner.java": "41764f001e559b5d6ec167e6795df4181b0a8f437c129b71fc66c4153f1bf22d",
+    "src/main/java/al/grupi11/cloudsim/HistoryVm.java": "1d60ea0e949df389ea0290f87f5345f30070c3b43fcc5659686aa44b8abaa487",
+    "src/main/java/al/grupi11/cloudsim/HostPowerState.java": "de1bdca7c143e0c127b70dd227225b9241f145d1510b2fcb2eac0f3ba35d475d",
+    "src/main/java/al/grupi11/cloudsim/IqrMcNoDuplicatePolicy.java": "e989f228b3ed530cb43b36db255b09826fc4b32b85aef07cfc686bfafa440ff1",
+    "src/main/java/al/grupi11/cloudsim/MeasurementTests.java": "98baf4d7a3a1a6970b8d0d5f7b9ad3506b70ca622be324da22ef0d1814f90e0f",
+    "src/main/java/al/grupi11/cloudsim/MigrationNetwork.java": "cdf947b57ddfa6f849259f16ee0a515801f7b533cf42e7db6e3f4d9dc3ae3e62",
+    "src/main/java/al/grupi11/cloudsim/RecordingDatacenter.java": "079f58d231990964d4e936536421f2a24e4387e6f9b286e6560dd2ba1de6fc22",
+    "src/main/java/al/grupi11/cloudsim/ReservedPowerHost.java": "913597bbe6ad4bf58403ea274bbf7b0ac41e9f53efca551fc967e68997282c9a",
+    "src/main/java/al/grupi11/cloudsim/SelfTest.java": "b6d058877ae4f6e2e99df078f2adfa3648e4e756807f07a9e702db8a36bb1381",
+    "test_verification.py": "94cfb551faa244c1fcd0e5c3100541b64bdca58241a59e6e0539ee9031a818ae",
+    "verify_results.py": "89a48ddb8932ca1516c8fae6bb67099102b1c7fb39345737b65cad53ea8ae3ea"
+  }
+}

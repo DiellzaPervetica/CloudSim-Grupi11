@@ -12,7 +12,7 @@
     "cloudsim-examples-3.0.3.jar": "5dd578fbfb88738feda3712357b62053211cab167c674c390c4f0def28ef25e6",
     "commons-math3-3.2.jar": "6268a9a0ea3e769fc493a21446664c0ef668e48c93d126791f6f3f757978fee2"
   },
-  "java_runtime": "Temurin OpenJDK 8u514-b01",
+  "java_runtime": "Eclipse Temurin OpenJDK 17.0.20.101",
   "main": {
     "hosts": 80,
     "vms": 120,
@@ -31,7 +31,7 @@
       55
     ],
     "paired_cases": 15,
-    "baseline": "IQR-MC with no-duplicate planning guard"
+    "baseline": "IQR-MC with no-duplicate guard and shared occupied-idle semantics"
   },
   "trace_counts": {
     "20110303": 1052,
@@ -39,7 +39,7 @@
     "20110309": 1061,
     "20110322": 1516
   },
-  "measurement": "Trapezoidal SPECpower host energy, occupied idle power included; endpoint exactly 86400 s. SLA independently integrated from state histories. No cooling/network/startup energy.",
+  "measurement": "Schema 2: all host/VM histories cover 0-86400 s; true initial inactive state, workload submission at 0.1 s. CPU power uses SPECpower trapezoids; occupancy changes are instantaneous at events. Per-host energy independently reintegrated. No cooling/network/boot energy.",
   "reference_caveat": "Original IQR-MC permits duplicate VM-time migration completions. IqrMcNoDuplicatePolicy isolates that behavior in 16 additional controls.",
   "interface": {
     "server": "Java DashboardServer",
@@ -73,16 +73,18 @@
       "hosts": 800,
       "vms": 1052,
       "day": "20110303"
-    }
+    },
+    "source_revision": "2aa8323",
+    "rerun_note": "Archived outputs preserved and reverified; use original revision for byte-identical legacy reproduction."
   },
   "runs": {
-    "calibration": 20,
+    "calibration": 250,
     "main": 30,
     "network": 10,
     "sensitivity": 12,
-    "enhanced_total": 72,
+    "enhanced_total": 302,
     "legacy_total": 63,
-    "report_total": 135,
+    "report_total": 365,
     "custom_excluded": true
   },
   "adaptive": {
@@ -91,7 +93,7 @@
     "threshold_min": 0.65,
     "threshold_max": 0.9,
     "fallback": 0.7,
-    "low_load": 0.4,
+    "low_load": 0.3,
     "persistent_cycles": 2,
     "cooldown_s": 1800,
     "risk_weight": 0.0,
@@ -102,14 +104,18 @@
     "training_day": "20110322",
     "training_seeds": [
       11,
-      22
+      22,
+      33,
+      44,
+      55
     ],
-    "selected": "enh_train_r0c1800",
+    "selected": "enh_train_r0c1800l30",
     "cooldown_s": 1800,
     "risk_weight": 0.0,
-    "score": 1.088439448,
-    "objective": "E/E_baseline + 0.05*M/M_baseline + 100*CPU_deficit",
-    "tie_break": "first in fixed ascending grid order",
+    "low_load": 0.3,
+    "score": 1.070882936,
+    "objective": "paired mean of E/E_baseline + 0.05*M/M_baseline + 100*CPU_deficit",
+    "tie_break": "first in declared candidate order: factorial grid then local low-load refinement",
     "test_days": [
       "20110303",
       "20110306",
@@ -138,6 +144,10 @@
       "IV. Conclusions",
       "V. References"
     ],
-    "template_fidelity": "preserved original styles, numbering, footer XML, logo and page setup"
-  }
+    "template_fidelity": "preserved original styles, numbering, footer XML, logo and page setup",
+    "status": "Word/PDF/Markdown report and PowerPoint presentation refreshed after technical corrections."
+  },
+  "technical_update_date": "2026-12-14",
+  "technical_validation": "results/technical_validation.json",
+  "migration_bandwidth_model": "Rate is bounded by 50% host uplinks, source/target VM reservation headroom, 10 Gbit/s ToR and configured core capacity; the moving VM reservation is excluded once at either endpoint."
 }

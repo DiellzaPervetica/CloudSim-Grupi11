@@ -1,20 +1,27 @@
 {
   "status": "PASS",
-  "runs_checked": 72,
-  "resource_samples_checked": 3710880,
-  "network_reservations_checked": 13123,
+  "runs_checked": 302,
+  "resource_samples_checked": 12883360,
+  "network_reservations_checked": 37553,
   "pending_at_24h": 0,
   "max_ram_fraction": 0.999267578125,
   "max_bw_fraction": 0.6,
+  "measurement_start_s": 0,
+  "measurement_end_s": 86400,
+  "energy_intervals_checked": 9920720,
   "checks": [
     "independent time-weighted SLA integration",
-    "24-hour endpoint and every VM created",
+    "all host and VM histories cover 0 through 86400 s",
+    "independent SPECpower energy integration and cumulative samples",
+    "every VM created",
     "same traces and initial placement in paired comparisons",
     "RAM and BW provisioner capacity in all recorded states",
     "link reservations never overlap",
+    "migration rate bounded by the recorded endpoint BW reservations and link capacities",
     "RAM/bandwidth transfer units",
     "completed plus pending equals requested migrations",
-    "training day disjoint from all three test days"
-  ],
-  "unit_checks": 27
+    "training day disjoint from all three test days",
+    "calibration objective and selected configuration recomputed",
+    "locked parameters verified in every test run"
+  ]
 }

@@ -1,2 +1,2 @@
 case_id,group,day,seed,policy,hosts,vms,limit_s,last_update_s,energy_kwh,migrations,slatah,pdm,slav,overall_sla,esv_kwh,mean_active_hosts,wall_s,cooldown_s,prediction,created_vms,received_cloudlets
-enh_main_20110306_s44_adaptive,enh_main,20110306,44,adaptive,80,120,86400.000,86400.000,92.335955952,87,0.007864467404,0.000202000514,0.000001588626,0.000202000514,0.000146687342,40.288716,0.860738,1800.0,true,120,0
+enh_main_20110306_s44_adaptive,enh_main,20110306,44,adaptive,80,120,86400.000,86400.000,92.075339250,85,0.009131386534,0.000282904619,0.000002583311,0.000282904619,0.000237859276,40.621292,2.996883,1800.0,true,120,0
