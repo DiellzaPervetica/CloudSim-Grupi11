@@ -1,18 +1,149 @@
-# CloudSim, Grupi 11
+# Adaptive Energy-Aware VM Allocation in CloudSim
 
-Diellza Përvetica dhe Fatjeta Gashi — Menaxhimi i Burimeve në Cloud Computing, Lab. 2.
+<table>
+  <tr>
+    <td width="150" align="center" valign="middle">
+      <img src="docs/images/logo.png" alt="Emblema e Universitetit të Prishtinës" width="135" />
+    </td>
+    <td valign="top">
+      <p><strong>Universiteti i Prishtinës “Hasan Prishtina”</strong></p>
+      <p>Fakulteti i Inxhinierisë Elektrike dhe Kompjuterike</p>
+      <p>Inxhinieri Kompjuterike dhe Softuerike – Programi Master, Semestri III</p>
+      <p><strong>Projekti nga lënda:</strong> Menaxhimi i Burimeve në Cloud Computing, Lab. 2</p>
+      <p><strong>Viti akademik:</strong> 2026/27</p>
+      <p><strong>Profesor:</strong> Artan Mazrekaj</p>
+      <p><strong>Grupi 11:</strong> Diellza Përvetica dhe Fatjeta Gashi</p>
+    </td>
+  </tr>
+</table>
 
-Projekti zgjeron shembullin IqrMc me politikën Adaptive Energy-Aware VM Allocation në Java dhe CloudSim 3.0.3. Raporti ndjek formatin e dokumentit të dhënë nga përdoruesi dhe ka 12 referenca të verifikuara, të cituara në tekst.
+---
 
-**Gjendja më 14 dhjetor 2026:** korrigjimet teknike janë verifikuar në 302 simulime të reja. README, CSV-të, raporti Word/PDF/Markdown dhe prezantimi përmbajnë rezultatet e reja. Shihni [përmbledhjen teknike](TEKNIKA_E_RREGULLUAR.md).
+## Përmbajtja
 
-## Hapja dhe ekzekutimi
+1. [Përmbledhje e projektit](#përmbledhje-e-projektit)
+2. [Qëllimi i punimit](#qëllimi-i-punimit)
+3. [Demonstrimi i projektit](#demonstrimi-i-projektit)
+4. [Struktura e repository-t](#struktura-e-repository-t)
+5. [Implementimi teknik](#implementimi-teknik)
+   - [Burimet dhe vendosja e VM-ve](#burimet-dhe-vendosja-e-vm-ve)
+   - [Rrjeti dhe migrimet](#rrjeti-dhe-migrimet)
+   - [Matja e energjisë](#matja-e-energjisë)
+6. [Dizajni i eksperimenteve](#dizajni-i-eksperimenteve)
+7. [Rezultatet](#rezultatet)
+8. [Testimi dhe verifikimi](#testimi-dhe-verifikimi)
+9. [Ekzekutimi dhe riprodhueshmëria](#ekzekutimi-dhe-riprodhueshmëria)
+10. [Kufizimet](#kufizimet)
+11. [Dokumentimi dhe referencat](#dokumentimi-dhe-referencat)
+12. [Anëtarët e grupit](#anëtarët-e-grupit)
 
-Hapni dosjen në VS Code. Në Windows klikoni `hap_interface.bat`: serveri Java hap ndërfaqen në http://127.0.0.1:8765. Ajo lexon rezultatet e skenarit kryesor me rezervim të plotë RAM/BW. Play/pause dhe timeline rishfaqin CSV-të; “Ekzekuto në Java” nis dy simulime të reja reale dhe pastaj ngarkon matjet.
+---
 
-Kërkohet JDK 8+ me java/javac në PATH ose JAVA_HOME. Skripti Windows zbulon edhe JDK-në lokale të kësaj hapësire pune, nëse ekziston. Java nuk përfshihet në ZIP dhe duhet instaluar në një kompjuter tjetër. Nuk kërkohet Azure, Docker ose një VM reale.
+## Përmbledhje e projektit
 
-Nga terminali brenda `CloudSim_Grupi11`:
+Projekti zgjeron CloudSim 3.0.3 me një politikë **Adaptive Energy-Aware VM Allocation** dhe e krahason me politikën referencë IQR-MC pa dublime migrimi. Simulimi vlerëson vendosjen dhe konsolidimin e makinave virtuale duke ruajtur rezervimet e RAM-it dhe bandwidth-it dhe duke matur migrimet, mungesën e CPU-së dhe energjinë.
+
+Eksperimentet kryesore përdorin 80 hosta heterogjenë, 120 VM, dy rack-e dhe një core 10 Gbit/s. Për krahasimin kryesor përdoren 15 çifte të barazuara, të ndërtuara nga tri ditë testimi dhe pesë fara.
+
+**Gjendja më 14 dhjetor 2026:** korrigjimet teknike u verifikuan në 302 simulime të reja. Dokumentimi Word/PDF/Markdown, rezultatet CSV dhe prezantimi janë rifreskuar. Përmbledhja e korrigjimeve gjendet te [TEKNIKA_E_RREGULLUAR.md](TEKNIKA_E_RREGULLUAR.md).
+
+## Qëllimi i punimit
+
+Qëllimi është të zvogëlohen migrimet e panevojshme dhe mungesa e CPU-së, duke vlerësuar njëkohësisht koston energjetike dhe kufizimet e rrjetit. Politika adaptive kalibrohet në një ditë të veçantë, pastaj vlerësohet në ditë testimi që nuk janë përdorur gjatë zgjedhjes së parametrave.
+
+Objektivat kryesore janë:
+
+- të krahasohen politika adaptive dhe IQR-MC me hyrje dhe vendosje fillestare të çiftuara;
+- të zbatohen rezervimet e RAM-it, bandwidth-it dhe kapacitetit të rrjetit gjatë vendosjes dhe migrimit;
+- të rikalkulohen në mënyrë të pavarur metrikat e SLA-së dhe energjisë nga historikët e simulimit;
+- të dokumentohen kompromiset dhe kufizimet e modelit pa pretenduar kursim universal energjie.
+
+## Demonstrimi i projektit
+
+Për demonstrimin interaktiv në Windows, hapni repository-n në File Explorer dhe nisni:
+
+```bat
+hap_interface.bat
+```
+
+Ndërfaqja hapet në `http://127.0.0.1:8765`. Play/pause dhe timeline rishfaqin rezultatet CSV; butoni **Ekzekuto në Java** nis dy simulime të reja dhe ngarkon matjet e tyre.
+
+![Arkitektura e simulimit dhe komponentëve](dokumente/figura/enhanced_architecture.png)
+
+## Struktura e repository-t
+
+```text
+.
+├── README.md
+├── run.bat / run.sh
+├── src/main/java/al/grupi11/cloudsim/   # politikat dhe simulimi Java
+├── results/                             # CSV, metrika, konfigurime dhe verifikime
+├── interface/                           # ndërfaqja lokale e demonstrimit
+├── workload/                            # gjurmët e ngarkesës PlanetLab
+├── lib/ dhe vendor/                     # bibliotekat dhe varësitë
+└── dokumente/                           # raporti, prezantimi dhe figurat
+```
+
+## Implementimi teknik
+
+### Burimet dhe vendosja e VM-ve
+
+`HistoryVm` ruan kërkesat nominale për RAM dhe bandwidth kur aktivizohet rezervimi. `ReservedPowerHost` e mban hostin aktiv për sa kohë që ka VM, edhe kur CPU-ja e përdorur është zero; kjo përfshin konsumin idle të hostit. Politika adaptive përdor kufizime për CPU, RAM, bandwidth dhe cooldown gjatë konsolidimit.
+
+### Rrjeti dhe migrimet
+
+`MigrationNetwork` rezervon kapacitetin në uplink-et e hosteve, ToR-at dhe core-in për rrugën e migrimit. Një VM mbetet në gjendjen `inMigration` edhe kur pret në radhë, prandaj koha e pritjes llogaritet me supozim konservativ. Rezervimet e rrjetit dhe të VM-ve eksportohen që verifikuesi t’i kontrollojë veçmas.
+
+### Matja e energjisë
+
+Fuqia e hosteve llogaritet me kurbat SPECpower dhe integrohet me trapez në intervalet kohore. Ndryshimi i pranisë së VM-ve zbatohet në çastin e ngjarjes. Historikët mbulojnë gjithë horizontin 0–86400 sekonda dhe energjia rikalkulohet në mënyrë të pavarur nga eksportet Java.
+
+Modeli përdor CPU nga gjurmët PlanetLab, ndërsa RAM/BW rezervohen me vlera konstante. Këto rezerva janë zgjedhje të modelit të projektit, jo gjurmë reale të memories ose trafikut të aplikacioneve.
+
+## Dizajni i eksperimenteve
+
+Kalibrimi përdor ditën 20110322: 49 konfigurime (45 në grid-in fillestar dhe katër rafinime lokale), pesë fara dhe 250 simulime gjithsej. Tri ditët e testimit mbeten të ndara nga kalibrimi.
+
+| Grupi i simulimeve | Numri | Qëllimi |
+| --- | ---: | --- |
+| Kalibrimi | 250 | Zgjedhja e konfigurimit, 49 × 5 fara |
+| Krahasimi kryesor | 30 | Tri ditë × pesë fara × dy politika |
+| Core 50 Mbit/s | 10 | Pesë fara × dy politika |
+| Ndjeshmëria | 12 | Gjashtë variante × dy fara |
+| **Gjithsej simulime të reja** | **302** | Verifikohen veçmas nga 63 rastet historike |
+
+## Rezultatet
+
+Mesataret kryesore janë llogaritur mbi 15 çifte testimi në core 10 Gbit/s.
+
+| Metrika | IQR-MC pa dublime | Adaptiv i kalibruar |
+| --- | ---: | ---: |
+| Energji mesatare (kWh) | 89,4843 | 93,2050 |
+| Migrime mesatare | 206,13 | 89,20 |
+| Mungesa e CPU-së (%) | 0,13561 | 0,03725 |
+| Hosta me CPU aktive | 39,52 | 41,26 |
+
+Adaptivi ul migrimet me **56,73%** dhe mungesën e CPU-së me **72,53%**, por rrit energjinë mesatare me **4,16%** në skenarin kryesor. Me core 50 Mbit/s, energjia është 106,9415 kWh për referencën dhe 89,9757 kWh për adaptivin, pra **15,86% më pak** në atë skenar.
+
+![Krahasimi i rezultateve kryesore](dokumente/figura/enhanced_main.png)
+
+Këto janë rezultate të simulatorit dhe varen nga modeli konservativ i rezervimit të rrjetit. Përfundimi nuk është se politika kursen energji në çdo skenar.
+
+## Testimi dhe verifikimi
+
+Kontrollet e kodit përfshijnë 59 kontrolle Java dhe 11 teste regresioni Python. Verifikimi i 302 simulimeve të reja kaloi dhe përfshiu:
+
+- 12 883 360 gjendje burimesh;
+- 37 553 rezervime të bandwidth-it të migrimeve;
+- 9 920 720 intervale energjie.
+
+Rezultatet e verifikimit ruhen te [enhanced_verification.json](results/enhanced_verification.json), ndërsa versionet dhe përmbledhja e kontrolleve gjenden te [technical_validation.json](results/technical_validation.json).
+
+## Ekzekutimi dhe riprodhueshmëria
+
+Kërkohet JDK 8+ me `java` dhe `javac` në `PATH` ose `JAVA_HOME`. Python 3 kërkohet për analizën dhe testet e verifikuesit. Për grafikët, instaloni `matplotlib`; analiza numerike mund të kryhet edhe pa të.
+
+Nga terminali, në rrënjën e repository-t:
 
 ```bat
 run.bat test
@@ -23,74 +154,35 @@ python analyze_enhanced.py
 hap_interface.bat
 ```
 
-- `test`: 59 kontrolle Java (9 numerike, 38 vendimesh/burimesh/rrjeti, 12 matjesh/energjie). `python -m unittest -v test_verification` ekzekuton 11 teste të verifikuesit.
-- `demo`: dy prova me hyrjet e datës 20110303, fara 11, sipas konfigurimit të raportit. Daljet shkojnë në `results/custom_reserved_*`; nuk hyjnë në 302 rastet aktive.
-- `enhanced`: kalibron 49 konfigurime (45 në grid-in fillestar dhe 4 rafinime lokale) me pesë fara të çiftuara në ditën 20110322 dhe ekzekuton 52 raste testimi në tri ditë të ndara; 302 raste gjithsej.
-- `analyze_enhanced.py`: verifikon mbulimin 0-86400 s, rikalkulon SLA-në dhe energjinë SPECpower nga intervalet, kontrollon kalibrimin dhe krijon tabela/grafikë; kërkon Python 3 dhe matplotlib (`python -m pip install matplotlib`). Për verifikim numerik pa matplotlib përdorni `python analyze_enhanced.py --no-figures`. Python përdoret vetëm për analizë, jo për simulimin.
+- `run.bat test` ekzekuton 59 kontrollet Java; komanda Python ekzekuton 11 teste të verifikuesit.
+- `run.bat demo` nis dy prova demonstrimi me konfigurimin e raportit. Daljet ruhen te `results/custom_reserved_*` dhe nuk përfshihen në 302 simulimet e raportuara.
+- `run.bat enhanced` kalibron parametrat dhe ekzekuton grupet e eksperimenteve.
+- `python analyze_enhanced.py --no-figures` verifikon metrikat pa kërkuar `matplotlib`.
 
-Për një provë të vetme:
+Për një çift prove të vetme:
 
 ```bat
 run.bat reserved-single 20110303 11 120 80 adaptive 1800
 run.bat reserved-single 20110303 11 120 80 iqrmc_safe 1800
 ```
 
-Në `reserved-single`, parametrat lexohen nga `results/calibration_selection.json`; argumenti i fundit ruhet për pajtueshmërinë e sintaksës. Në Linux/macOS përdorni `sh run.sh test`, `sh run.sh demo`, `sh run.sh enhanced` ose `sh run.sh interface`.
+Në Linux/macOS përdorni komandat përkatëse nga `run.sh`, për shembull `sh run.sh test`, `sh run.sh enhanced` ose `sh run.sh interface`.
 
-## Rezultatet teknike pas korrigjimeve
+## Kufizimet
 
-80 hosta heterogjenë, 120 VM, RAM/BW i rezervuar plotësisht, dy rack-e dhe core 10 Gbit/s. 15 çifte = tri ditë × pesë fara.
+Modeli nuk simulon pre-copy, dirty pages, trafik paketash, energji të switch-eve ose ftohje. Trafiku i aplikacioneve nuk garon drejtpërdrejt me migrimet në një model të përbashkët. RAM/BW janë rezervime konstante dhe politika është heuristike, pa pretendim për optimum global. 63 rastet historike CPU-only mbahen të ndara nga rezultatet e reja, sepse përdorin supozime të tjera për burimet dhe migrimet.
 
-| Metrika | IQR-MC pa dublime | Adaptiv i kalibruar |
-| --- | --- | --- |
-| Energji mesatare (kWh) | 89,4843 | 93,2050 |
-| Migrime mesatare | 206,13 | 89,20 |
-| Mungesa e CPU-së (%) | 0,13561 | 0,03725 |
+## Dokumentimi dhe referencat
 
-Adaptivi ul migrimet 56,73% dhe mungesën e CPU-së 72,53%, por rrit energjinë 4,16%. Me core të kufizuar 50 Mbit/s, në ditën 20110303/pesë fara, energjia është 106,9415 kWh për referencën dhe 89,9757 kWh për adaptivin (15,86% më pak). Këto janë rezultate të simulatorit, të kushtëzuara nga modeli konservativ i radhëve të migrimit.
+- [Dokumentimi Word](dokumente/Dokumentimi_Grupi11.docx), [PDF](dokumente/Dokumentimi_Grupi11.pdf) dhe [burimi Markdown](dokumente/Raporti.md)
+- [Prezantimi PowerPoint](dokumente/Prezantimi_Grupi11.pptx), [PDF](dokumente/Prezantimi_Grupi11.pdf) dhe [burimi FODP](dokumente/Prezantimi_Grupi11.fodp)
+- [Udhëzuesi i prezantimit](dokumente/Udhezues_prezantimi.md)
+- [Korrigjimet teknike](TEKNIKA_E_RREGULLUAR.md) dhe [auditimi](AUDIT_TEKNIK.md)
+- [Prejardhja e eksperimenteve](PROVENANCE.json), [manifesti SHA-256](SHA256SUMS.txt) dhe [njoftimet e palëve të treta](THIRD_PARTY_NOTICES.md)
 
-Kalibrimi i veçuar zgjodhi cooldown 1800 s, risk 0,00 dhe low-load 0,30. Pragu i fortë i CPU-së mbetet aktiv. Peshat dhe horizonti janë heuristika, pa pretendim optimaliteti. Raporti shpjegon edhe rastet pa përmirësim.
+## Anëtarët e grupit
 
-## Dokumentet dhe gjurmimi i rezultateve
+- Diellza Përvetica
+- Fatjeta Gashi
 
-```text
-dokumente/Raporti_Grupi11.docx        raporti sipas formatit të kërkuar
-dokumente/Raporti_Grupi11.pdf         kopja për lexim/dorëzim
-dokumente/Raporti.md                 burimi tekstual i raportit
-dokumente/Prezantimi_Grupi11.pptx     slajde të redaktueshme me shënime
-dokumente/Prezantimi_Grupi11.pdf      slajde për lexim
-dokumente/Udhezues_prezantimi.md      skenari i demonstrimit dhe pyetje
-results/enhanced_metrics.csv         302 simulimet e reja
-results/enhanced_pairs.csv           15 çiftet kryesore
-results/enhanced_summary.json        mesataret dhe analizat
-results/enhanced_verification.json   verifikimi i 302 rasteve
-results/technical_validation.json    provat e korrigjimeve dhe versionet
-results/technical_validation.json    provat e korrigjimeve dhe versionet
-results/calibration.csv              grid-i me 45 konfigurime
-results/calibration_selection.json   zgjedhja e ruajtur para testimit
-results/unit_tests.txt               dalja e 59 kontrolleve Java
-results/all_metrics.csv              63 simulimet historike CPU-only
-results/verification.json            verifikimi i atyre 63 rasteve
-src/main/java/al/grupi11/cloudsim/    kodi Java
-workload/                           gjurmët PlanetLab të publikimit zyrtar
-lib/                                bibliotekat e nevojshme për simulimin
-vendor/                             burimet/licencat e varësive
-```
-
-Çdo dosje ekzekutimi ka `metrics.csv`, `workload_manifest.csv` me SHA-256, `initial_placement.csv`, `vm_state.csv`, `host_state.csv`, `timeseries.csv`, `migrations.csv` dhe `run.properties`. Provat e reja shtojnë `resource_state.csv`, `network_reservations.csv` dhe `energy_intervals.csv`; politika adaptive shton `decision_audit.csv`.
-
-Grupet aktive: 250 kalibrim (49 konfigurime × pesë fara plus pesë baseline); 30 kryesore, 10 rrjet, 12 ndjeshmëri. Verifikimi kontrollon 12 883 360 gjendje burimesh, 37 553 rezervime rrjeti dhe 9 920 720 intervale energjie. RAM/BW të VM-ve dhe rezervimet e rrjetit verifikohen veçmas; modeli nuk simulon konkurrencën e trafikut të aplikacioneve me migrimet. SLA dhe energjia rikalkulohen në mënyrë të pavarur; çdo histori mbulon 0-86400 s.
-
-## Modeli i burimeve dhe rrjetit
-
-`HistoryVm` ruan kërkesën nominale RAM/BW kur aktivizohet rezervimi. `ReservedPowerHost` e mban VM-në derisa të përfundojë puna, edhe me CPU zero; hosti i zënë konsumon idle power. `MigrationNetwork` rezervon uplink-et, ToR-at dhe core-in për rrugën e çdo migrimi. VM-ja mbetet inMigration edhe kur pret në radhë, prandaj prova e rrjetit është konservative. Nuk ka pre-copy, dirty pages, trafik paketash, energji switch-esh ose ftohjeje.
-
-Cloudlet RAM/BW Null nuk janë gjurmë reale memoriesh. Rezervimi konstant është zgjedhje e modelit të projektit. CPU-ja vjen nga PlanetLab; çdo VM ka një cloudlet me 216000000 MI. Horizon-i është 24 orë; punët nuk kërkohet të përfundojnë brenda tij. SLATAH përdor kohën me CPU aktive, ndërsa energjia përfshin edhe hostin me VM dhe CPU zero. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje. Gjendja pa punë regjistrohet në t=0 dhe ngarkesa reale në dorëzimin fillestar t=0,1 s. CPU integrohet me trapez; ndezja/fikja nga prania e VM-ve zbatohet në çastin e ngjarjes. Nuk ka energji nisjeje.
-
-## Eksperimentet historike mbahen veç
-
-63 rastet CPU-only ruajnë supozimet e shembullit fillestar. Aty RAM/BW me UtilizationModelNull janë zero pas instancimit dhe sjellja origjinale mund të largojë VM me CPU zero. Energjia 19,8546 → 18,1213 kWh dhe ulja 8,73% i përkasin atij modeli, jo konfigurimit kryesor të ri. Versioni origjinal IQR-MC ka regjistrime të dyfishta migrimi brenda një cikli; 16 kontrollet e veçojnë këtë sjellje. Në skenarin e ri të dy politikat përdorin referencën pa dublime dhe të njëjtat burime.
-
-Arkivi CPU-only i përket revisionit `2aa8323`; korrigjimi i score-it adaptiv mund të ndryshojë rezultatet në kodin aktual. Për riprodhim identik përdorni atë revision në një checkout të veçuar. Komandat e modelit historik janë `run.bat legacy-demo`, `run.bat suite`, `run.bat sensitivity`, `run.bat original`, `run.bat sanity`, pastaj `python analyze.py` dhe `python verify_results.py`. Mos bashkoni këto rezultate me grupet `enh_*`. `single` është komandë për modelin historik; `reserved-single` është për modelin e ri.
-
-`PROVENANCE.json` përshkruan versionet dhe skenarët; `SHA256SUMS.txt` lejon kontrollin e integritetit. Licencat dhe atribuimet e CloudSim/varësive janë në paketë. Ndërfaqja është shtesë e projektit mbi CloudSim dhe shërben vetëm në loopback.
+CloudSim 3.0.3, gjurmët PlanetLab dhe kurbat SPECpower atribuohen sipas listës së referencave në raport dhe skedarit `THIRD_PARTY_NOTICES.md`.
